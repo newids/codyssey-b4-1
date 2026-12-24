@@ -1,0 +1,76 @@
+# 시연 재생기(demo/player)와 가이드 영상(demo/video)을 GitHub Pages에 배포한다.
+# walkthrough.mp4는 저장소에 두지 않고 여기서 녹화한다. 영상에 영향을 주는 파일이 그대로면 캐시에 있는 영상을 쓴다.
+# 저장소 Settings > Pages > Source가 "GitHub Actions"여야 한다.
+name: Deploy demo
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "demo/**"
+      - "docs/evidence/**"
+      - "docs/평가항목.md"
+      - "tests/demo_*.py"
+      - "tests/test_demo.sh"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      # 두 HTML이 현재 증빙과 코드로 만든 최신 파일인지도 여기서 확인된다.
+      - name: Run demo tests
+        run: |
+          pip install -q numpy==2.5.0
+          bash tests/test_demo.sh
+      # index.html에 데이터와 연출 코드가 모두 들어 있으므로 화면은 이 파일이, 소리는 나머지가 결정한다.
+      - name: Restore recorded video
+        id: video
+        uses: actions/cache@v6
+        with:
+          path: demo/video/walkthrough.mp4
+          key: video-${{ hashFiles('demo/video/index.html', 'demo/video/record_guide.py', 'demo/video/sound.py', 'demo/video/narration.py', 'demo/video/voice/**', '.github/workflows/pages.yml') }}
+      - name: Record video
+        if: steps.video.outputs.cache-hit != 'true'
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -yq ffmpeg
+          pip install -q playwright==1.66.1
+          playwright install --with-deps chromium
+          python3 demo/video/record_guide.py
+      # Pages는 매번 사이트 전체를 바꾸므로 mp4도 항상 넣는다.
+      - name: Prepare site
+        run: |
+          mkdir -p _site/video
+          cp demo/player/index.html _site/index.html
+          cp demo/video/index.html demo/video/walkthrough.mp4 _site/video/
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
