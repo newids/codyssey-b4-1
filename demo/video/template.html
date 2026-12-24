@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>서버 운영 환경: 수행 가이드 모션 그래픽</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light;--main:#0a6b4e;--ink:#0d1a15;--mute:#4d6057;--line:#c0d2c9;
+--sans:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;grid-template-rows:1fr auto;background:#fff;color:var(--ink);font:16px/1.5 var(--sans);word-break:keep-all}
+#screen{display:grid;place-items:center;background:#eef4f1;overflow:hidden}
+canvas{display:block;width:min(100vw,calc((100vh - 132px)*16/9));aspect-ratio:16/9;cursor:pointer}
+footer{padding:12px 24px 16px;display:grid;gap:10px}
+#track{display:flex;gap:6px}
+#track button{flex:1 1 0;min-width:0;min-height:44px;padding:0;border:0;background:none;font:600 14px/1.4 var(--sans);color:var(--mute);cursor:pointer}
+#track i{display:block;height:8px;margin-bottom:6px;border-radius:4px;background:var(--line);overflow:hidden}
+#track b{display:block;height:100%;width:0;background:var(--main)}
+#track [aria-current=true]{color:var(--ink)}
+#keys{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#keys button{min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);font:600 15px var(--sans);cursor:pointer}
+#keys button:hover{background:#eef4f1}
+#keys #play{min-width:104px;background:var(--main);border-color:var(--main);color:#fff}
+#time{margin-left:auto;color:var(--mute);font-variant-numeric:tabular-nums}
+:focus-visible{outline:3px solid var(--main);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media (max-width:1000px){#track button{font-size:0}footer{padding:12px}}
+:fullscreen footer{display:none}
+:fullscreen canvas{width:min(100vw,calc(100vh*16/9))}
+</style>
+</head>
+<body>
+<h1 class="sr">서버 운영 환경: 수행 가이드 모션 그래픽</h1>
+<div id="screen"><canvas id="c" width="1920" height="1080" role="img" aria-label="수행 가이드의 다섯 단계와 결과를 보여 주는 영상"></canvas></div>
+<footer>
+<nav id="track" aria-label="장면 이동"></nav>
+<div id="keys"><button id="play">재생</button><button id="prev">이전 장면</button><button id="next">다음 장면</button><button id="full">전체 화면</button><span id="time"></span></div>
+</footer>
+<p id="live" class="sr" aria-live="polite"></p>
+<script>
+const DATA=/*DATA*/{};
+/*SCRIPT*/
+</script>
+</body>
+</html>

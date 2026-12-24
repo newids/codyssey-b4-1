@@ -1,0 +1,42 @@
+$ ls -1t /var/log/agent-app | grep '^monitor' | grep -v error
+monitor.log
+monitor.20261119_000000.log
+monitor.20261118_000000.log
+monitor.20261117_000000.log
+monitor.20261116_000000.log
+monitor.20261115_000000.log
+monitor.20261114_000000.log
+monitor.20261113_000000.log
+monitor.20261112_000000.log
+monitor.20261111_000000.log
+$ wc -c < /var/log/agent-app/monitor.log
+10485760
+$ MONITOR_SKIP_REPORT=1 $AGENT_HOME/bin/monitor.sh; echo exit=$?
+====== SYSTEM MONITOR RESULT ======
+[HEALTH CHECK]
+  Checking process 'agent_app.py|agent-app-linux'... [OK] (PID: 3616)
+  Checking port 15034... [OK]
+[FIREWALL CHECK]
+  [WARNING] ufw is INACTIVE (inbound ports are not filtered)
+[RESOURCE MONITORING]
+  CPU Usage : 0.0%
+  MEM Usage : 10.2%
+  DISK Used : 58%
+  [WARNING] MEM threshold exceeded (10.2% > 10%)
+  [INFO] Log rotated: /var/log/agent-app/monitor.20261224_083745.log
+  [INFO] Old log removed: /var/log/agent-app/monitor.20261111_000000.log
+[INFO] Log appended: /var/log/agent-app/monitor.log
+exit=0
+$ ls -1t /var/log/agent-app | grep '^monitor' | grep -v error
+monitor.log
+monitor.20261224_083745.log
+monitor.20261119_000000.log
+monitor.20261118_000000.log
+monitor.20261117_000000.log
+monitor.20261116_000000.log
+monitor.20261115_000000.log
+monitor.20261114_000000.log
+monitor.20261113_000000.log
+monitor.20261112_000000.log
+$ cat /var/log/agent-app/monitor.log
+[2026-12-24 08:37:45] PID:3616 CPU:0.0% MEM:10.2% DISK_USED:58%

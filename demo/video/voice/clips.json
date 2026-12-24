@@ -1,0 +1,313 @@
+{
+ "model": "supertonic-3",
+ "clips": [
+  {
+   "file": "01.ogg",
+   "text": "서버 상태를, 사람이 매번 볼 수는 없습니다.",
+   "voice": "F1",
+   "speed": 1.08,
+   "seconds": 2.591
+  },
+  {
+   "file": "02.ogg",
+   "text": "그래서 스스로 점검하는 서버를 만듭니다.",
+   "voice": "F1",
+   "speed": 1.08,
+   "seconds": 2.309
+  },
+  {
+   "file": "03.ogg",
+   "text": "에스에스에이치 포트 번호를 바꾸고, 루트 로그인을 막습니다.",
+   "voice": "F1",
+   "speed": 1.08,
+   "seconds": 3.818
+  },
+  {
+   "file": "04.ogg",
+   "text": "방화벽은 두 포트만 엽니다.",
+   "voice": "F1",
+   "speed": 1.08,
+   "seconds": 1.594
+  },
+  {
+   "file": "05.ogg",
+   "text": "예전 포트로 오면, 방화벽에서 막힙니다.",
+   "voice": "F1",
+   "speed": 1.08,
+   "seconds": 2.396
+  },
+  {
+   "file": "06.ogg",
+   "text": "일반 계정은 바뀐 포트로 들어옵니다.",
+   "voice": "F1",
+   "speed": 1.08,
+   "seconds": 1.96
+  },
+  {
+   "file": "07.ogg",
+   "text": "루트는 방화벽을 지나도, 접속이 거부됩니다.",
+   "voice": "F1",
+   "speed": 1.08,
+   "seconds": 2.523
+  },
+  {
+   "file": "08.ogg",
+   "text": "앱은 만오천삼십사번으로 연결을 받습니다.",
+   "voice": "F1",
+   "speed": 1.08,
+   "seconds": 2.663
+  },
+  {
+   "file": "09.ogg",
+   "text": "역할이 다른 계정 세 개를 만듭니다.",
+   "voice": "F1",
+   "speed": 1.08,
+   "seconds": 1.966
+  },
+  {
+   "file": "10.ogg",
+   "text": "커먼 그룹은 함께 쓰고, 코어 그룹은 키와 로그를 다룹니다.",
+   "voice": "F1",
+   "speed": 1.08,
+   "seconds": 3.703
+  },
+  {
+   "file": "11.ogg",
+   "text": "테스트 계정은 공유 폴더에 파일을 만들 수 있습니다.",
+   "voice": "F1",
+   "speed": 1.08,
+   "seconds": 3.187
+  },
+  {
+   "file": "12.ogg",
+   "text": "하지만 키 폴더와 로그 폴더는 열 수 없습니다.",
+   "voice": "F1",
+   "speed": 1.08,
+   "seconds": 2.502
+  },
+  {
+   "file": "13.ogg",
+   "text": "코어에 속한 두 계정은 키를 읽습니다.",
+   "voice": "F1",
+   "speed": 1.08,
+   "seconds": 2.123
+  },
+  {
+   "file": "14.ogg",
+   "text": "필요한 만큼만 권한을 줍니다.",
+   "voice": "F1",
+   "speed": 1.08,
+   "seconds": 1.74
+  },
+  {
+   "file": "15.ogg",
+   "text": "서비스 계정으로 앱을 실행합니다.",
+   "voice": "F1",
+   "speed": 1.08,
+   "seconds": 1.791
+  },
+  {
+   "file": "16.ogg",
+   "text": "앱이 다섯 가지 조건을 차례로 검사합니다.",
+   "voice": "F1",
+   "speed": 1.08,
+   "seconds": 2.436
+  },
+  {
+   "file": "17.ogg",
+   "text": "모두 통과하면, 준비가 끝났다고 알려 줍니다.",
+   "voice": "F1",
+   "speed": 1.08,
+   "seconds": 3.093
+  },
+  {
+   "file": "18.ogg",
+   "text": "이제 앱이 연결을 기다립니다.",
+   "voice": "F1",
+   "speed": 1.08,
+   "seconds": 1.774
+  },
+  {
+   "file": "19.ogg",
+   "text": "관제 스크립트는 먼저, 앱이 살아 있는지, 포트가 열려 있는지 봅니다.",
+   "voice": "F1",
+   "speed": 1.08,
+   "seconds": 4.522
+  },
+  {
+   "file": "20.ogg",
+   "text": "메모리가 기준을 넘으면, 경고만 하고 계속합니다.",
+   "voice": "F1",
+   "speed": 1.08,
+   "seconds": 3.233
+  },
+  {
+   "file": "21.ogg",
+   "text": "측정한 값을 로그에 한 줄 남기고, 정상 종료합니다.",
+   "voice": "F1",
+   "speed": 1.08,
+   "seconds": 3.238
+  },
+  {
+   "file": "22.ogg",
+   "text": "이번에는 앱을 끄고 다시 실행해 봅니다.",
+   "voice": "F1",
+   "speed": 1.08,
+   "seconds": 2.217
+  },
+  {
+   "file": "23.ogg",
+   "text": "장애로 판단해, 뒤 단계를 건너뛰고 바로 끝냅니다.",
+   "voice": "F1",
+   "speed": 1.08,
+   "seconds": 3.167
+  },
+  {
+   "file": "24.ogg",
+   "text": "지금까지 만든 서버를 가까이에서 봅니다.",
+   "voice": "F1",
+   "speed": 1.08,
+   "seconds": 2.32
+  },
+  {
+   "file": "25.ogg",
+   "text": "열린 포트는 둘, 계정은 셋입니다.",
+   "voice": "F1",
+   "speed": 1.08,
+   "seconds": 2.06
+  },
+  {
+   "file": "26.ogg",
+   "text": "다섯 가지 검사를 통과한 앱이 돌고 있습니다.",
+   "voice": "F1",
+   "speed": 1.08,
+   "seconds": 2.483
+  },
+  {
+   "file": "27.ogg",
+   "text": "그 상태가 로그에 한 줄씩 쌓입니다.",
+   "voice": "F1",
+   "speed": 1.08,
+   "seconds": 2.111
+  },
+  {
+   "file": "28.ogg",
+   "text": "이제 이 일을 자동으로 돌립니다.",
+   "voice": "F1",
+   "speed": 1.08,
+   "seconds": 1.875
+  },
+  {
+   "file": "29.ogg",
+   "text": "별표 다섯 개는, 매분 실행한다는 뜻입니다.",
+   "voice": "F1",
+   "speed": 1.08,
+   "seconds": 2.562
+  },
+  {
+   "file": "30.ogg",
+   "text": "앞의 두 줄은 직접 실행한 기록입니다.",
+   "voice": "F1",
+   "speed": 1.08,
+   "seconds": 2.162
+  },
+  {
+   "file": "31.ogg",
+   "text": "그 뒤로는 크론이 일 분마다 한 줄씩 쌓습니다.",
+   "voice": "F1",
+   "speed": 1.08,
+   "seconds": 2.679
+  },
+  {
+   "file": "32.ogg",
+   "text": "육십오 초를 기다렸더니, 네 줄이 다섯 줄이 됐습니다.",
+   "voice": "F1",
+   "speed": 1.08,
+   "seconds": 3.376
+  },
+  {
+   "file": "33.ogg",
+   "text": "로그가 끝없이 커지면, 디스크가 가득 찹니다.",
+   "voice": "F1",
+   "speed": 1.08,
+   "seconds": 2.814
+  },
+  {
+   "file": "34.ogg",
+   "text": "십 메가바이트가 되면, 이름에 날짜를 붙여 보관합니다.",
+   "voice": "F1",
+   "speed": 1.08,
+   "seconds": 3.426
+  },
+  {
+   "file": "35.ogg",
+   "text": "가장 오래된 파일은 지웁니다.",
+   "voice": "F1",
+   "speed": 1.08,
+   "seconds": 1.507
+  },
+  {
+   "file": "36.ogg",
+   "text": "그래서 로그는 최대 열 개까지만 남습니다.",
+   "voice": "F1",
+   "speed": 1.08,
+   "seconds": 2.538
+  },
+  {
+   "file": "37.ogg",
+   "text": "가이드의 다섯 단계를 모두 마쳤습니다.",
+   "voice": "F1",
+   "speed": 1.08,
+   "seconds": 2.158
+  },
+  {
+   "file": "38.ogg",
+   "text": "다섯 단계가 이어져, 스스로 점검하는 서버가 됩니다.",
+   "voice": "F1",
+   "speed": 1.08,
+   "seconds": 3.133
+  },
+  {
+   "file": "39.ogg",
+   "text": "미션에서 요구한 증거를 하나씩 확인합니다.",
+   "voice": "F1",
+   "speed": 1.08,
+   "seconds": 2.574
+  },
+  {
+   "file": "40.ogg",
+   "text": "여덟 가지를 모두 모았습니다.",
+   "voice": "F1",
+   "speed": 1.08,
+   "seconds": 1.752
+  },
+  {
+   "file": "41.ogg",
+   "text": "이 서버는 허락 없는 접속을 막고,",
+   "voice": "F1",
+   "speed": 1.08,
+   "seconds": 1.919
+  },
+  {
+   "file": "42.ogg",
+   "text": "문제가 생기면 알리고,",
+   "voice": "F1",
+   "speed": 1.08,
+   "seconds": 1.185
+  },
+  {
+   "file": "43.ogg",
+   "text": "매분 상태를 기록합니다.",
+   "voice": "F1",
+   "speed": 1.08,
+   "seconds": 1.345
+  },
+  {
+   "file": "44.ogg",
+   "text": "직접 만든 서버 운영 환경이 완성됐습니다.",
+   "voice": "F1",
+   "speed": 1.08,
+   "seconds": 2.475
+  }
+ ]
+}

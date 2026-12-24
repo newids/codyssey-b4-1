@@ -7,3 +7,6 @@
 *.pem
 # 제공 앱 바이너리 (용량이 커서 저장소에 올리지 않는다)
 agent-app/
+# 녹화한 영상은 저장소에 두지 않는다. pages.yml이 녹화해 배포한다
+demo/video/*.mp4
+__pycache__/

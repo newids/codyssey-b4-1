@@ -1,0 +1,11 @@
+$ pgrep -af agent-app-linux | grep -v pgrep | grep -v bash
+3574 agent-app-linux-arm64 600
+$ $AGENT_HOME/bin/monitor.sh; echo exit=$?
+====== SYSTEM MONITOR RESULT ======
+[HEALTH CHECK]
+  Checking process 'agent_app.py|agent-app-linux'... [OK] (PID: 3574)
+  Checking port 15034... [FAIL]
+[FAIL] TCP port 15034 is not in LISTEN state
+exit=1
+$ tail -n 1 /var/log/agent-app/monitor.error.log
+[2026-12-24 08:37:42] HEALTH_CHECK_FAIL TCP port 15034 is not in LISTEN state

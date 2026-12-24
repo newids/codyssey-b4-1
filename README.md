@@ -43,6 +43,65 @@ bash tests/run_all.sh                    # 단위 테스트 (macOS/Linux, root �
 bash tests/integration/docker-e2e.sh     # Ubuntu 26.04 컨테이너 E2E (설정→앱→monitor→cron→증빙)
 ```
 
+## 시연
+
+평가 때 쓰는 화면입니다. 제출물(Bash 스크립트)과는 별개이며, Python은 화면 파일을 만들 때만 씁니다.
+웹 글꼴을 인터넷에서 받아 오고, 연결이 없으면 시스템 글꼴로 표시합니다.
+
+### 재생기
+
+[웹에서 바로 보기](https://newids.github.io/codyssey-b4-1/)
+
+`demo/player/index.html`을 브라우저로 열면 평가 항목 1-1~1-8이 명령 하나씩 자동으로 재생됩니다.
+왼쪽은 실제 터미널 출력, 오른쪽은 그때 서버에서 바뀐 상태입니다. 위쪽 단추로 장애 대응과 보너스 시연을 고릅니다.
+주소 끝에 `#q1-5`처럼 붙이면 그 항목부터 열립니다.
+
+| 조작 | 동작 |
+| --- | --- |
+| Space | 재생 / 일시 정지 |
+| ← → | 이전 / 다음 단계 |
+| Enter | 다음 명령 (`명령마다 멈춤`을 켜면 명령이 끝날 때마다 멈춤) |
+| A | 평가 항목의 답안 보기 (`docs/평가항목.md`의 내용) |
+
+### 모션 그래픽
+
+`demo/video/index.html`은 [수행 가이드](docs/guide/00-수행-가이드.md)의 다섯 단계와 결과를 2분 39초로 보여 줍니다.
+Space로 재생하거나 멈추고, ← →로 장면을 옮깁니다. [웹에서 바로 보기](https://newids.github.io/codyssey-b4-1/video/)
+
+영상은 [`walkthrough.mp4`](https://newids.github.io/codyssey-b4-1/video/walkthrough.mp4)입니다. 용량이 커서 저장소에 넣지 않습니다.
+`main`에 푸시하면 GitHub Actions(`.github/workflows/pages.yml`)가 녹화해 GitHub Pages에 배포하고, 내용이 그대로면 전에 녹화한 영상을 씁니다.
+
+소리는 `walkthrough.mp4`에만 들어 있습니다. `demo/video/index.html`은 소리를 내지 않습니다.
+
+- **배경 음악과 효과음**: 외부 음원 없이 `sound.py`가 합성합니다. 효과음 시각은 `cues.js`가 화면 연출과 같은 값에서 계산합니다.
+- **나레이션**: 공개 모델 [Supertonic 3](https://huggingface.co/Supertone/supertonic-3)(OpenRAIL-M)으로 만든 **AI 음성**입니다. 대본은 `narration.py`에 있습니다.
+
+### 출처와 다시 만들기
+
+화면의 출력과 측정값은 `docs/evidence`의 원본에서 읽습니다. 원본에 없는 줄이 있으면 파일을 만들 때 오류가 납니다.
+포트 장애(4-2)와 로그 회전(1-8)은 `demo/capture/capture.sh`가 Ubuntu 컨테이너에서 제출한 `monitor.sh`를 실행해 기록했고, 재생기에 `컨테이너 기록`으로 표시합니다.
+
+```bash
+python3 demo/player/build_player.py     # 재생기 (index.html)
+python3 demo/video/build_guide.py       # 모션 그래픽 (index.html)
+python3 demo/video/record_guide.py      # 영상 (walkthrough.mp4), 내 컴퓨터에서 확인할 때만. Playwright, numpy, ffmpeg 필요, --audio를 붙이면 소리만 교체
+python3 demo/video/narration.py         # 나레이션 음성 (voice/), 대본을 고쳤을 때만, supertonic 필요
+bash demo/capture/capture.sh            # 컨테이너 기록, Docker 필요
+```
+
+장면 연출은 [video-shotcraft](https://github.com/Vincentwei1021/video-shotcraft)(Apache-2.0)의 레시피 문서를 참고해 `demo/video/`에 새로 구현했습니다.
+
+| 장면 | 참고한 레시피 |
+| --- | --- |
+| 소개 | typewriter-moves |
+| Step 2 계정과 권한 | element-body-moves |
+| Step 3 앱 실행 | glass-pill-dictation-typing |
+| 둘러보기 | graze-face-tour |
+| Step 5 cron | list-stack-press |
+| 연결 | integration-hub-map |
+| 요약 | word-relay-filmstrip |
+| 완성 | vertical-word-roll-blur-cycle |
+
 ## 저장소 구조
 
 ```
@@ -53,5 +112,6 @@ scripts/setup/                설정 자동화 (01~05), install-app.sh·run-app.
 scripts/mock/agent_app.py     제공 앱 없는 환경용 테스트 대역 (제출용 아님)
 config/logrotate/agent-app    logrotate 대안 설정 (참고용, 기본 구성에서는 미설치)
 tests/                        단위 테스트 + Docker E2E
+demo/                         평가용 재생기, 모션 그래픽, 컨테이너 기록
 docs/                         미션 원문, 가이드, 수행 내역서, Q&A, 증빙
 ```
