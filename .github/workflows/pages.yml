@@ -55,8 +55,12 @@ jobs:
       - name: Prepare site
         run: |
           mkdir -p _site/video
-          cp demo/player/index.html _site/index.html
-          cp demo/video/index.html demo/video/walkthrough.mp4 _site/video/
+          # 재생기가 사이트의 첫 화면이 되므로 서로를 가리키는 링크를 배포 주소에 맞춘다.
+          sed 's#\.\./video/index\.html#video/#g' demo/player/index.html > _site/index.html
+          sed 's#\.\./player/index\.html#../#g' demo/video/index.html > _site/video/index.html
+          cp demo/video/walkthrough.mp4 _site/video/
+          grep -q 'href="video/"' _site/index.html
+          grep -q 'href="../"' _site/video/index.html
       - uses: actions/upload-pages-artifact@v5
         with:
           path: _site

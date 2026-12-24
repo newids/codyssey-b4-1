@@ -101,7 +101,7 @@ $('#ans').onclick=()=>toggleAnswer($('#answer').hidden);
 $('#speed').onclick=e=>{pace=(pace+1)%SPEEDS.length;e.currentTarget.textContent=`속도 ${SPEEDS[pace]}배`;plan()};
 $('#fs').onclick=()=>{(document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()).catch(e=>console.warn('전체 화면을 켤 수 없습니다.',e))};
 addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key,b=e.target.closest?.('button');
-  if(k===' '&&!b){e.preventDefault();play(!playing)}else if(k==='Enter'&&!b)$('#nextc').click();
+  if(k===' '&&!b){e.preventDefault();play(!playing)}else if(k==='Enter'&&!b&&!e.target.closest?.('a'))$('#nextc').click();
   else if(k==='ArrowRight'){e.preventDefault();manual(i+1)}else if(k==='ArrowLeft'){e.preventDefault();manual(i-1)}
   else if(k==='Escape'&&!$('#answer').hidden)toggleAnswer(false);
   else if(e.code==='KeyA'&&!$('#ans').disabled)toggleAnswer($('#answer').hidden)});

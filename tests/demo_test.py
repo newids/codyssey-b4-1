@@ -78,6 +78,20 @@ class GuideTest(unittest.TestCase):
         self.assertTrue(read("demo/video/index.html") == build_guide.render(), "python3 demo/video/build_guide.py 를 다시 실행하세요")
 
 
+class LinkTest(unittest.TestCase):
+    REPO = 'href="https://github.com/newids/codyssey-b4-1"'
+
+    def test_player_links_to_film_and_repository(self):
+        page = read("demo/player/index.html")
+        self.assertIn('href="../video/index.html"', page)
+        self.assertIn(self.REPO, page)
+
+    def test_film_links_to_player_and_repository(self):
+        page = read("demo/video/index.html")
+        self.assertIn('href="../player/index.html"', page)
+        self.assertIn(self.REPO, page)
+
+
 class EvidenceTest(unittest.TestCase):
     def test_missing_line_is_an_error(self):
         with self.assertRaises(evidence.EvidenceError):
