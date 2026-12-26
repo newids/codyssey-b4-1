@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>B4-1 평가 항목 답변 영상</title>
+<meta name="description" content="B4-1 평가 항목 19개에 코드와 실행 결과로 답하는 모션 그래픽 영상. 질문별로 이동하고 답변을 글로 읽을 수 있다.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light;--bg:#fff;--panel:#eef4f1;--line:#c0d2c9;--ink:#0d1a15;--mute:#4d6057;--sky:#0a6b4e;--tint:#d0eadf}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+h1,h2,h3,p,ul{margin:0;padding:0;list-style:none}
+button{font:inherit;color:inherit;background:none;border:1px solid transparent;border-radius:8px;cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+header{background:#0a5f46;color:#fff;margin-bottom:20px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;padding:8px 24px}
+header :focus-visible{outline-color:#fff}
+header h1{font-size:20px;line-height:1.2;margin-right:auto}
+#links{display:flex;align-items:center;gap:4px}
+#links a{display:flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0 10px;border-radius:8px;color:inherit;font-weight:500;white-space:nowrap;text-underline-offset:4px}
+#links a:hover{background:#ffffff24}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,400px);gap:20px;padding:0 24px 24px}
+video{display:block;width:100%;aspect-ratio:16/9;background:#000;border-radius:12px}
+#missing{padding:12px 16px;margin-top:12px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+#chapters{display:grid;gap:12px;margin-top:16px}
+#chapters h3{font-size:15px;font-weight:600;color:var(--mute);margin-bottom:4px}
+#chapters div div{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:6px}
+#chapters button{min-height:44px;padding:6px 12px;text-align:left;border-color:var(--line);line-height:1.35}
+#chapters button:hover,#answer button:hover{background:var(--panel)}
+#chapters b{font:600 15px "IBM Plex Mono",Menlo,Consolas,monospace;color:var(--sky);margin-right:8px}
+#chapters [aria-current=true],#answer [aria-current=true]{background:var(--tint);border-color:var(--sky)}
+aside{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px;display:grid;gap:14px;align-content:start}
+#group{color:var(--sky);font-weight:600}
+#question{font-size:19px;line-height:1.45}
+#answer{display:grid;gap:4px}
+#answer button{display:block;width:100%;min-height:44px;padding:8px 12px;text-align:left}
+#basis h3{font-size:15px;color:var(--mute);font-weight:600}
+#basis a{display:inline-block;padding:4px 0;font:15px "IBM Plex Mono",Menlo,Consolas,monospace;color:var(--sky)}
+#keys{display:flex;gap:8px}
+#keys button{flex:1;min-height:44px;font-weight:600;background:var(--tint);border-color:var(--line)}
+.small{font-size:14px;color:var(--mute)}
+[hidden]{display:none!important}
+@media(max-width:999px){main{grid-template-columns:minmax(0,1fr)}#film{display:contents}#chapters{order:1;margin-top:0}#missing{margin-top:0}}
+@media(max-width:620px){header,main{padding-inline:16px}header :focus-visible{outline-color:#fff}
+header h1{width:100%}#links{margin-left:-10px}#chapters div div{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header><h1>B4-1 평가 항목 답변 영상</h1><nav id="links" aria-label="관련 링크"><a href="../player/index.html">시연 재생기</a><a href="../video/index.html">가이드 영상</a><a class="gh" href="https://github.com/newids/codyssey-b4-1" target="_blank" rel="noopener" aria-label="GitHub 저장소 (새 탭)" title="GitHub 저장소"><svg viewBox="0 0 16 16" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a></nav></header>
+<main>
+<div id="film">
+<video id="video" controls playsinline preload="metadata" aria-label="평가 항목 19개의 질문과 답변을 차례로 설명하는 영상">
+<source src="evaluation.mp4" type="video/mp4">
+<source id="online" src="https://newids.github.io/codyssey-b4-1/evaluation/evaluation.mp4" type="video/mp4">
+</video>
+<p id="missing" role="status" hidden>영상을 불러오지 못했습니다. 저장소에서 열었다면 <code>python3 demo/evaluation/record_evaluation.py</code>로 먼저 녹화하세요. 질문과 답변은 글로 읽을 수 있습니다.</p>
+<nav id="chapters" aria-label="평가 질문으로 이동"></nav>
+</div>
+<aside aria-label="질문과 답변"><p id="group"></p><h2 id="question"></h2><ul id="answer"></ul><div id="basis"></div><div id="keys"><button id="prev">이전 질문</button><button id="next">다음 질문</button></div><p class="small">답변을 누르면 그 대목부터 재생합니다. 나레이션은 AI 합성 음성입니다.</p></aside>
+</main>
+<script>
+{
+const SCENES=/*DATA*/{};
+const REPO='https://github.com/newids/codyssey-b4-1/blob/main/',$=id=>document.getElementById(id),video=$('video');
+const esc=v=>v.replace(/[&<>"]/g,c=>`&#${c.charCodeAt(0)};`);
+const questions=SCENES.filter(s=>s.question),groups=[...new Set(questions.map(s=>s.id[0]))];
+let shown=-1,wanted=null;
+$('chapters').innerHTML=groups.map(g=>{const mine=questions.filter(s=>s.id[0]===g);
+  return `<div><h3>항목 ${g} ${mine[0].group}</h3><div>${mine.map(s=>`<button data-id="${s.id}" title="${esc(s.question)}"><b>${s.id}</b>${esc(s.name)}</button>`).join('')}</div></div>`}).join('');
+const chapterButtons=[...$('chapters').querySelectorAll('button')];
+/* 오른쪽의 질문, 답변, 근거 파일 */
+function describe(i){
+  if(i===shown)return;
+  shown=i;const s=SCENES[i];
+  $('group').textContent=s.question?`항목 ${s.id}`:s.name;$('question').textContent=s.question||'평가 항목 19개의 질문과 답변';
+  $('answer').innerHTML=s.lines.map(([at,line])=>`<li><button data-at="${s.start+at}">${esc(line)}</button></li>`).join('');
+  $('basis').innerHTML=s.basis.length?`<h3>근거</h3><ul>${s.basis.map(p=>`<li><a href="${REPO}${encodeURI(p)}">${esc(p)}</a></li>`).join('')}</ul>`:'';
+  chapterButtons.forEach(b=>b.setAttribute('aria-current',b.dataset.id===s.id));
+}
+function sync(){
+  const now=wanted??video.currentTime,i=Math.max(0,SCENES.findLastIndex(s=>s.start<=now+.01));describe(i);
+  const line=SCENES[i].lines.filter(l=>SCENES[i].start+l[0]<=now+.01).length-1;
+  [...$('answer').querySelectorAll('button')].forEach((b,k)=>b.setAttribute('aria-current',k===line));
+}
+/* 영상 정보를 아직 못 읽었으면 읽은 다음에 옮긴다 */
+function seek(at,play=true){
+  wanted=at;sync();
+  if(play)video.scrollIntoView({block:'nearest'});
+  const move=()=>{video.currentTime=at;wanted=null;if(play)video.play().catch(e=>{if(e.name!=='NotAllowedError'&&e.name!=='AbortError')throw e})};
+  video.readyState?move():video.addEventListener('loadedmetadata',move,{once:true});
+}
+const sceneOf=id=>SCENES.find(s=>s.id===id);
+const step=d=>seek(SCENES[Math.max(0,Math.min(SCENES.length-1,shown+d))].start);
+$('chapters').onclick=e=>{const b=e.target.closest('button');if(b)seek(sceneOf(b.dataset.id).start)};
+$('answer').onclick=e=>{const b=e.target.closest('button');if(b)seek(+b.dataset.at)};
+$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
+video.ontimeupdate=video.onseeking=sync;
+$('online').onerror=()=>{$('missing').hidden=false};
+/* 주소 끝에 #3-2처럼 붙이면 그 질문에서 시작한다 */
+// 멈춘 채로 열리므로, 음성이 시작되기 전이면서 질문 카드가 다 나온 시점을 보여 준다
+const CARD_SHOWN=.5,linked=()=>{const s=sceneOf(location.hash.slice(1));if(s)seek(s.start+CARD_SHOWN,false)};
+addEventListener('hashchange',linked);sync();linked();
+}
+</script>
+</body>
+</html>

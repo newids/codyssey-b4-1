@@ -37,7 +37,7 @@ footer{padding:12px 24px 16px;display:grid;gap:10px}
 <div id="screen"><canvas id="c" width="1920" height="1080" role="img" aria-label="수행 가이드의 다섯 단계와 결과를 보여 주는 영상"></canvas></div>
 <footer>
 <nav id="track" aria-label="장면 이동"></nav>
-<div id="keys"><button id="play">재생</button><button id="prev">이전 장면</button><button id="next">다음 장면</button><button id="full">전체 화면</button><span id="time"></span><a href="../player/index.html">시연 재생기</a><a class="gh" href="https://github.com/newids/codyssey-b4-1" target="_blank" rel="noopener" aria-label="GitHub 저장소 (새 탭)" title="GitHub 저장소"><svg viewBox="0 0 16 16" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a></div>
+<div id="keys"><button id="play">재생</button><button id="prev">이전 장면</button><button id="next">다음 장면</button><button id="full">전체 화면</button><span id="time"></span><a href="../player/index.html">시연 재생기</a><a href="../evaluation/index.html">평가 항목 답변</a><a class="gh" href="https://github.com/newids/codyssey-b4-1" target="_blank" rel="noopener" aria-label="GitHub 저장소 (새 탭)" title="GitHub 저장소"><svg viewBox="0 0 16 16" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a></div>
 </footer>
 <p id="live" class="sr" aria-live="polite"></p>
 <script>
@@ -105,6 +105,17 @@ function keystrokes(s){return[...s].reduce(({head,all},ch)=>{const c=ch.charCode
 const settle=u=>{const b=u-1;return .7*(1-Math.pow(1-u,5))+.3*(1+2.7*b*b*b+1.7*b*b)};
 /** 세로 방향으로만 흐린 글자. 여러 번 겹쳐 그리므로 모든 브라우저에서 같다. */
 function blurY(s,x,y,size,color,alpha,b){if(b<.4)return fade(alpha,()=>text(s,x,y,size,color,{w:700}));for(let i=-9;i<=9;i++)fade(alpha*.115*Math.exp(-i*i/40),()=>text(s,x,y+i*b*.24,size,color,{w:700}))}
+
+/* ---------- 카드와 표시 ---------- */
+/** 떠 있는 카드. 그림자가 있어 배경과 떨어져 보인다. */
+function card(x,y,w,h,r,fill,stroke,lw=2,lift=1){ctx.save();ctx.shadowColor='rgba(6,45,33,'+.14*lift+')';ctx.shadowBlur=26*lift;ctx.shadowOffsetY=9*lift;box(x,y,w,h,r,fill);ctx.restore();if(stroke)box(x,y,w,h,r,null,stroke,lw)}
+function cross(x,y,r,p,color){if(p<=0)return;const a=clamp(p*2),b=clamp(p*2-1);ctx.lineCap='round';line(x-r,y-r,x-r+2*r*a,y-r+2*r*a,color,r*.4);if(b>0)line(x+r,y-r,x+r-2*r*b,y-r+2*r*b,color,r*.4);ctx.lineCap='butt'}
+const bang=(x,y,r,color)=>{line(x,y-r,x,y+r*.25,color,r*.4);ctx.beginPath();ctx.arc(x,y+r*.85,r*.24,0,7);ctx.fillStyle=color;ctx.fill()};
+/** 결과 이름표: 상태마다 색과 아이콘이 함께 바뀐다 */
+const LOOK={ok:[C.tint,C.main],fail:[C.redT,C.red],warn:[C.warnT,C.warn]};
+function badge(s,cx,cy,size,kind,p){if(p<=0)return;const[bgc,fg]=LOOK[kind],w=width(s,size,{w:600})+size*2.6,h=size*1.9,k=lerp(.7,1,snappy(clamp(p)));fade(p*3,()=>{ctx.save();ctx.translate(cx,cy);ctx.scale(k,k);box(-w/2,-h/2,w,h,h/2,bgc,fg,2.5);const ix=-w/2+size*1.05;
+ if(kind==='ok')check(ix,-size*.08,size*.34,clamp(p*1.6-.4),fg);else if(kind==='fail')cross(ix,0,size*.26,clamp(p*1.6-.4),fg);else bang(ix,-size*.05,size*.36,fg);text(s,-w/2+size*1.75,2,size,fg,{w:600});ctx.restore()})}
+
 /* ---------- 오른쪽 서버 랙: 단계를 마칠 때마다 한 칸씩 켜진다 ---------- */
 const PARTS=['SSH와 방화벽','계정과 권한','앱 실행','monitor.sh','cron'];
 const RACK={x:1560,y:250,w:270,h:110,gap:16};
@@ -123,14 +134,6 @@ function header(sc,t){const p=seg(t,.1,.8,out);ctx.save();ctx.beginPath();ctx.re
  text(sc.file,x+width(sc.title,64,{w:700})+32,130,30,C.mute,{mono:1});ctx.restore()}
 function captionAt(sc,t){let c=null;for(const x of sc.caps)if(x[0]<=t)c=x;return c}
 function caption(sc,t){const c=captionAt(sc,t);if(!c)return;const p=seg(t,c[0],c[0]+.45,out);fade(p*(1-seg(t,sc.dur-.4,sc.dur)),()=>text(c[1],100,994+(1-p)*18,38,sc.light?C.white:C.ink,{w:500}))}
-/** 떠 있는 카드. 그림자가 있어 배경과 떨어져 보인다. */
-function card(x,y,w,h,r,fill,stroke,lw=2,lift=1){ctx.save();ctx.shadowColor='rgba(6,45,33,'+.14*lift+')';ctx.shadowBlur=26*lift;ctx.shadowOffsetY=9*lift;box(x,y,w,h,r,fill);ctx.restore();if(stroke)box(x,y,w,h,r,null,stroke,lw)}
-function cross(x,y,r,p,color){if(p<=0)return;const a=clamp(p*2),b=clamp(p*2-1);ctx.lineCap='round';line(x-r,y-r,x-r+2*r*a,y-r+2*r*a,color,r*.4);if(b>0)line(x+r,y-r,x+r-2*r*b,y-r+2*r*b,color,r*.4);ctx.lineCap='butt'}
-const bang=(x,y,r,color)=>{line(x,y-r,x,y+r*.25,color,r*.4);ctx.beginPath();ctx.arc(x,y+r*.85,r*.24,0,7);ctx.fillStyle=color;ctx.fill()};
-/** 결과 이름표: 상태마다 색과 아이콘이 함께 바뀐다 */
-const LOOK={ok:[C.tint,C.main],fail:[C.redT,C.red],warn:[C.warnT,C.warn]};
-function badge(s,cx,cy,size,kind,p){if(p<=0)return;const[bgc,fg]=LOOK[kind],w=width(s,size,{w:600})+size*2.6,h=size*1.9,k=lerp(.7,1,snappy(clamp(p)));fade(p*3,()=>{ctx.save();ctx.translate(cx,cy);ctx.scale(k,k);box(-w/2,-h/2,w,h,h/2,bgc,fg,2.5);const ix=-w/2+size*1.05;
- if(kind==='ok')check(ix,-size*.08,size*.34,clamp(p*1.6-.4),fg);else if(kind==='fail')cross(ix,0,size*.26,clamp(p*1.6-.4),fg);else bang(ix,-size*.05,size*.36,fg);text(s,-w/2+size*1.75,2,size,fg,{w:600});ctx.restore()})}
 
 /* ---------- Step 1. SSH와 방화벽: 요청마다 어디까지 가는지 보여 준다 ---------- */
 // 설정 두 줄이 바뀌는 시각과 벽이 서기 시작하는 시각

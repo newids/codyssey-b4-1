@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>B4-1 평가 항목 답변 영상</title>
+<meta name="description" content="B4-1 평가 항목 19개에 코드와 실행 결과로 답하는 모션 그래픽 영상. 질문별로 이동하고 답변을 글로 읽을 수 있다.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light;--bg:#fff;--panel:#eef4f1;--line:#c0d2c9;--ink:#0d1a15;--mute:#4d6057;--sky:#0a6b4e;--tint:#d0eadf}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+h1,h2,h3,p,ul{margin:0;padding:0;list-style:none}
+button{font:inherit;color:inherit;background:none;border:1px solid transparent;border-radius:8px;cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+header{background:#0a5f46;color:#fff;margin-bottom:20px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;padding:8px 24px}
+header :focus-visible{outline-color:#fff}
+header h1{font-size:20px;line-height:1.2;margin-right:auto}
+#links{display:flex;align-items:center;gap:4px}
+#links a{display:flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0 10px;border-radius:8px;color:inherit;font-weight:500;white-space:nowrap;text-underline-offset:4px}
+#links a:hover{background:#ffffff24}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,400px);gap:20px;padding:0 24px 24px}
+video{display:block;width:100%;aspect-ratio:16/9;background:#000;border-radius:12px}
+#missing{padding:12px 16px;margin-top:12px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+#chapters{display:grid;gap:12px;margin-top:16px}
+#chapters h3{font-size:15px;font-weight:600;color:var(--mute);margin-bottom:4px}
+#chapters div div{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:6px}
+#chapters button{min-height:44px;padding:6px 12px;text-align:left;border-color:var(--line);line-height:1.35}
+#chapters button:hover,#answer button:hover{background:var(--panel)}
+#chapters b{font:600 15px "IBM Plex Mono",Menlo,Consolas,monospace;color:var(--sky);margin-right:8px}
+#chapters [aria-current=true],#answer [aria-current=true]{background:var(--tint);border-color:var(--sky)}
+aside{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px;display:grid;gap:14px;align-content:start}
+#group{color:var(--sky);font-weight:600}
+#question{font-size:19px;line-height:1.45}
+#answer{display:grid;gap:4px}
+#answer button{display:block;width:100%;min-height:44px;padding:8px 12px;text-align:left}
+#basis h3{font-size:15px;color:var(--mute);font-weight:600}
+#basis a{display:inline-block;padding:4px 0;font:15px "IBM Plex Mono",Menlo,Consolas,monospace;color:var(--sky)}
+#keys{display:flex;gap:8px}
+#keys button{flex:1;min-height:44px;font-weight:600;background:var(--tint);border-color:var(--line)}
+.small{font-size:14px;color:var(--mute)}
+[hidden]{display:none!important}
+@media(max-width:999px){main{grid-template-columns:minmax(0,1fr)}#film{display:contents}#chapters{order:1;margin-top:0}#missing{margin-top:0}}
+@media(max-width:620px){header,main{padding-inline:16px}header :focus-visible{outline-color:#fff}
+header h1{width:100%}#links{margin-left:-10px}#chapters div div{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header><h1>B4-1 평가 항목 답변 영상</h1><nav id="links" aria-label="관련 링크"><a href="../player/index.html">시연 재생기</a><a href="../video/index.html">가이드 영상</a><a class="gh" href="https://github.com/newids/codyssey-b4-1" target="_blank" rel="noopener" aria-label="GitHub 저장소 (새 탭)" title="GitHub 저장소"><svg viewBox="0 0 16 16" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a></nav></header>
+<main>
+<div id="film">
+<video id="video" controls playsinline preload="metadata" aria-label="평가 항목 19개의 질문과 답변을 차례로 설명하는 영상">
+<source src="evaluation.mp4" type="video/mp4">
+<source id="online" src="https://newids.github.io/codyssey-b4-1/evaluation/evaluation.mp4" type="video/mp4">
+</video>
+<p id="missing" role="status" hidden>영상을 불러오지 못했습니다. 저장소에서 열었다면 <code>python3 demo/evaluation/record_evaluation.py</code>로 먼저 녹화하세요. 질문과 답변은 글로 읽을 수 있습니다.</p>
+<nav id="chapters" aria-label="평가 질문으로 이동"></nav>
+</div>
+<aside aria-label="질문과 답변"><p id="group"></p><h2 id="question"></h2><ul id="answer"></ul><div id="basis"></div><div id="keys"><button id="prev">이전 질문</button><button id="next">다음 질문</button></div><p class="small">답변을 누르면 그 대목부터 재생합니다. 나레이션은 AI 합성 음성입니다.</p></aside>
+</main>
+<script>
+{
+const SCENES=[{"id":"intro","name":"소개","group":"","question":"","start":0.0,"dur":8.912,"basis":[],"lines":[[1.0,"평가 항목 19개에 실제 코드와 실행 기록으로 답합니다."]]},{"id":"1-1","name":"SSH 포트와 root 차단","group":"구현 결과 확인","question":"SSH 포트가 20022로 변경되었고, Root 원격 접속이 차단되는가?","start":8.912,"dur":21.471,"basis":["scripts/setup/01-ssh-firewall.sh","docs/evidence/01-sshd-config.txt","docs/evidence/03a-root-denied.txt"],"lines":[[8.292,"SSH 포트를 20022로, root 로그인을 no로 바꿨습니다."],[12.618,"먼저 백업하고, sshd -t로 문법을 검사한 뒤 재시작합니다."],[16.616,"일반 계정은 20022번으로 들어오고, root는 거부됩니다."]]},{"id":"1-2","name":"방화벽 허용 포트","group":"구현 결과 확인","question":"방화벽이 활성화되어있고(택1: UFW 또는 Firewalld), 20022/tcp와 15034/tcp만 허용되는가?","start":30.383,"dur":24.943,"basis":["scripts/setup/01-ssh-firewall.sh","docs/evidence/03-firewall.txt"],"lines":[[8.271,"UFW를 켜고, 들어오는 연결은 기본으로 막았습니다."],[12.313,"허용한 포트는 SSH용 20022와 앱용 15034, 두 개입니다."],[15.609,"22번 규칙은 새 포트가 열린 것을 확인한 뒤에만 지웁니다."],[20.278,"먼저 지우면 서버에 다시 들어올 수 없기 때문입니다."]]},{"id":"1-3","name":"계정과 그룹","group":"구현 결과 확인","question":"agent-admin/dev/test 계정과 agent-common/core 그룹이 요구사항대로 구성되어있는가?","start":55.326,"dur":21.731,"basis":["scripts/setup/02-users-groups-dirs.sh","docs/evidence/04-users-groups.txt","docs/evidence/07-permission-test.txt"],"lines":[[8.302,"agent-common에는 세 계정이 모두 들어갑니다."],[11.4,"agent-core에는 admin과 dev만 들어갑니다."],[14.972,"그래서 test는 공유 폴더에 쓸 수 있지만, 키와 로그는 열지 못합니다."]]},{"id":"1-4","name":"앱 부팅 5단계","group":"구현 결과 확인","question":"앱이 Boot Sequence 5단계 [OK]를 통과하고 \"Agent READY\"가 출력되는가?","start":77.057,"dur":26.684,"basis":["scripts/setup/03-env-keyfile.sh","docs/evidence/09a-app-boot.txt","docs/evidence/09-keyfile.txt","docs/evidence/10-app-listen.txt"],"lines":[[7.714,"앱은 계정, 환경 변수, 키 파일, 포트, 로그 권한을 차례로 검사합니다."],[13.026,"다섯 단계가 모두 OK로 끝나고 Agent READY가 나왔습니다."],[16.849,"미션 문서의 키 이름과 달리, 앱은 secret.key를 찾습니다."],[21.319,"앱에 맞춰 secret.key를 만들었고, 15034 포트가 LISTEN 상태입니다."]]},{"id":"1-5","name":"비정상이면 exit 1","group":"구현 결과 확인","question":"monitor.sh가 프로세스/포트 상태를 점검하고, 비정상 상태에서 exit 1로 종료되는가?","start":103.741,"dur":22.937,"basis":["scripts/monitor.sh","docs/evidence/12a-monitor-fail.txt","demo/capture/port-closed.txt"],"lines":[[9.404,"앱 프로세스를 먼저 찾고, 그다음 15034 포트를 확인합니다."],[13.198,"둘 중 하나라도 실패하면 바로 exit 1로 끝납니다."],[17.234,"실패 이유는 monitor.log가 아니라 monitor.error.log에 남습니다."]]},{"id":"1-6","name":"로그 형식과 누적","group":"구현 결과 확인","question":"/var/log/agent-app/monitor.log가 지정 포맷으로 누적 기록되는가?","start":126.678,"dur":19.516,"basis":["scripts/monitor.sh","docs/evidence/13-monitor-log.txt","docs/evidence/15-cron-growth.txt"],"lines":[[5.864,"한 번 실행할 때마다 한 줄이 추가됩니다."],[8.669,"시각, PID, CPU, 메모리, 디스크 사용률이 늘 같은 순서로 들어갑니다."],[15.031,"이어 쓰기 때문에 이전 기록은 지워지지 않습니다."]]},{"id":"1-7","name":"cron 매분 실행","group":"구현 결과 확인","question":"cron 매분 실행으로 monitor.log가 자동 증가하는가?","start":146.194,"dur":21.201,"basis":["scripts/setup/05-cron.sh","docs/evidence/14-crontab.txt","docs/evidence/15-cron-growth.txt"],"lines":[[6.491,"agent-admin의 crontab에 매분 실행으로 등록했습니다."],[10.328,"cron은 로그인 환경을 물려받지 않아 환경 변수 파일부터 읽습니다."],[15.324,"65초를 기다리자 monitor.log가 4줄에서 5줄로 늘었습니다."]]},{"id":"1-8","name":"로그 용량 관리","group":"구현 결과 확인","question":"monitor.log 용량관리(10MB/10개)가 설정되어 있고 동작을 설명할 수 있는가?","start":167.395,"dur":24.081,"basis":["scripts/monitor.sh","demo/capture/rotation.txt"],"lines":[[7.291,"monitor.sh가 로그를 쓰기 직전에 파일 크기를 잽니다."],[11.489,"10MB 이상이면 이름에 날짜와 시각을 붙여 옮기고, 새 파일에 씁니다."],[17.45,"옮긴 파일은 최신 9개만 남겨, 현재 파일까지 최대 10개입니다."]]},{"id":"2-1","name":"프로세스와 포트 명령","group":"구현 방식 설명","question":"monitor.sh에서 프로세스 식별(pgrep/ps 등)과 포트 확인(ss/netstat 등)에 사용한 명령과 선택 이유를 설명할 수 있는가?","start":191.476,"dur":29.122,"basis":["scripts/monitor.sh","docs/evidence/10-app-listen.txt"],"lines":[[8.004,"프로세스는 pgrep -f로 명령줄 전체에서 앱 이름을 찾습니다."],[12.411,"자기 자신은 빼고, 앱 포트를 열고 있는 PID를 먼저 고릅니다."],[17.462,"포트는 ss로 LISTEN 목록을 뽑아 주소 칸의 끝자리를 비교합니다."],[22.98,"ss가 없으면 netstat, 그것도 없으면 /dev/tcp로 확인합니다."]]},{"id":"2-2","name":"수집 방식과 로그 형식","group":"구현 방식 설명","question":"CPU/MEM/DISK 값을 어떤 방식으로 추출/파싱했고, 로그/포맷을 왜 그 형태로 고정했는지 설명할 수 있는가?","start":220.598,"dur":30.382,"basis":["scripts/monitor.sh","scripts/report.sh","docs/evidence/12-monitor-run.txt","docs/evidence/16-report.txt"],"lines":[[10.264,"CPU는 /proc/stat을 1초 간격으로 두 번 읽어 차이로 계산합니다."],[15.27,"메모리는 MemAvailable로, 디스크는 df -P의 사용률 칸으로 구합니다."],[20.567,"모두 출력 모양이 일정해서 awk로 안정적으로 뽑을 수 있습니다."],[24.707,"로그는 한 줄 키:값으로 고정해 report.sh가 바로 통계를 냅니다."]]},{"id":"2-3","name":"소유자와 실행자","group":"구현 방식 설명","question":"소유자(agent-dev)와 실행자(agent-admin, cron) 권한 정책을 어떻게 만족시켰는지(소유/그룹/권한) 설명할 수 있는가?","start":250.98,"dur":26.888,"basis":["scripts/setup/04-install-scripts.sh","docs/evidence/11-monitor-script.txt","docs/evidence/14-crontab.txt"],"lines":[[7.886,"소유자는 agent-dev, 그룹은 agent-core, 권한은 750입니다."],[12.15,"dev는 고칠 수 있고, admin은 그룹 권한으로 읽고 실행만 합니다."],[17.52,"core에 없는 test는 읽지도 실행하지도 못합니다."],[21.553,"cron도 agent-admin으로 돌기 때문에 같은 권한을 따릅니다."]]},{"id":"2-4","name":"로그 회전 구현","group":"구현 방식 설명","question":"용량 기반 로그 관리(10MB/10개)를 어떤 방식(logrotate/스크립트)으로 구현했는지 설명할 수 있는가?","start":277.868,"dur":27.922,"basis":["scripts/monitor.sh"],"lines":[[7.05,"logrotate 대신 monitor.sh 안의 함수로 구현했습니다."],[11.259,"logrotate는 보통 하루 한 번 돌지만, 이 함수는 매분 크기를 봅니다."],[16.328,"wc로 재고, mv로 옮기고, ls로 정렬해 10번째부터 지웁니다."],[21.827,"flock으로 잠가, 수동 실행과 cron이 동시에 회전하지 않게 했습니다."]]},{"id":"3-1","name":"SSH 보안과 위협 모델","group":"원리 이해","question":"SSH 포트 변경과 Root 접속 차단이 왜 보안에 효과적인지 위협 모델 관점에서 설명할 수 있는가?","start":305.79,"dur":30.631,"basis":["scripts/setup/01-ssh-firewall.sh","docs/evidence/03a-root-denied.txt","docs/qa/문제와-답변.md"],"lines":[[9.15,"가장 흔한 위협은 22번 포트에 비밀번호를 넣어 보는 자동화 봇입니다."],[14.753,"포트를 바꾸면 이런 시도가 줄지만, 포트 스캔까지 막지는 못합니다."],[19.589,"root는 이름이 알려져 있어, 비밀번호만 뚫리면 서버 전체를 잃습니다."],[24.64,"root를 막으면 계정 이름과 sudo 권한까지 따로 뚫어야 합니다."]]},{"id":"3-2","name":"최소 권한 원칙","group":"원리 이해","question":"api_keys와 로그 디렉토리를 agent-core로 제한한 이유를 \"최소 권한 원칙\"으로 설명할 수 있는가?","start":336.421,"dur":29.464,"basis":["scripts/setup/02-users-groups-dirs.sh","docs/evidence/06-acl.txt","docs/evidence/07-permission-test.txt"],"lines":[[9.143,"최소 권한 원칙은 맡은 일에 꼭 필요한 권한만 주는 것입니다."],[13.632,"키와 로그가 필요한 계정은 운영하는 admin과 개발하는 dev뿐입니다."],[18.098,"그래서 test가 뚫려도 키와 로그까지 피해가 번지지 않습니다."],[22.864,"setgid와 기본 ACL로 새로 생기는 파일도 같은 제한을 물려받습니다."]]},{"id":"3-3","name":"경고와 장애의 분리","group":"원리 이해","question":"\"경고는 출력하되 종료하지 않는 항목\"(방화벽 비활성/임계치 초과)을 분리한 운영상의 이유를 설명할 수 있는가?","start":365.885,"dur":29.316,"basis":["scripts/monitor.sh","docs/evidence/12-monitor-run.txt","docs/evidence/12a-monitor-fail.txt"],"lines":[[8.721,"프로세스나 포트가 죽은 것은 서비스가 멈춘 장애라서 exit 1입니다."],[13.883,"방화벽 비활성이나 임계값 초과는, 돌아가지만 주의할 상태입니다."],[19.112,"이때 종료하면 정작 문제가 생긴 순간의 수치가 남지 않습니다."],[23.62,"그래서 경고만 출력하고, 기록까지 마친 뒤 exit 0으로 끝냅니다."]]},{"id":"3-4","name":"> 와 >> 의 차이","group":"원리 이해","question":"리다이렉션 기호 >와 >>의 차이를 설명하고, 로그 누적에 >>가 필요한 이유를 설명할 수 있는가?","start":395.201,"dur":25.861,"basis":["scripts/monitor.sh","docs/evidence/13-monitor-log.txt"],"lines":[[9.624,">는 파일을 비우고 처음부터 새로 씁니다."],[13.067,">>는 기존 내용을 두고 맨 끝에 덧붙입니다."],[16.835,"매분 >로 쓰면 언제 열어 봐도 마지막 한 줄뿐입니다."],[21.158,"그래서 >>로 쌓고, 크기는 10MB 회전으로 관리합니다."]]},{"id":"4-1","name":"웹 서버로 바꾼다면","group":"응용과 장애 대응","question":"모니터링 대상이 웹 서버(Nginx 등)로 바뀐다면, monitor.sh에서 바꿔야 할 핵심 포인트(프로세스/포트/로그/임계값)를 설명할 수 있는가?","start":421.062,"dur":29.875,"basis":["scripts/monitor.sh","docs/평가항목.md"],"lines":[[10.058,"프로세스 이름과 로그 경로는 환경 변수로 바꿀 수 있습니다."],[14.243,"포트 변수는 하나라서, 80과 443을 함께 보려면 검사를 늘려야 합니다."],[19.044,"임계값은 스크립트 안의 상수이니, 평소 부하에 맞춰 직접 고칩니다."],[24.274,"curl로 HTTP 200까지 확인하면 응답이 멈춘 상태도 잡을 수 있습니다."]]},{"id":"4-2","name":"포트가 안 열릴 때","group":"응용과 장애 대응","question":"\"프로세스는 살아있는데 포트가 안 열리는 상황\"을 발견했다면, 원인 후보와 확인 순서를 설명할 수 있는가?","start":450.937,"dur":32.273,"basis":["scripts/monitor.sh","demo/capture/port-closed.txt","docs/평가항목.md"],"lines":[[10.501,"이 상황에서 monitor.sh는 포트 검사에 실패하고 exit 1을 냅니다."],[16.523,"초기화 지연, 포트 선점, 잘못된 포트 값, 권한 오류를 의심합니다."],[21.717,"포트, 앱 로그, 환경 변수, 프로세스 상태 순서로 확인합니다."],[26.152,"방화벽은 LISTEN 상태를 바꾸지 않으니 앱 쪽에서 찾습니다."]]},{"id":"4-3","name":"디스크가 찰 위험","group":"응용과 장애 대응","question":"로그가 급증해 디스크가 가득 찰 위험이 있다면, 운영자가 취할 대응(단기/중기)을 설명할 수 있는가?","start":483.21,"dur":31.396,"basis":["scripts/log_retention.sh","scripts/monitor.sh","scripts/setup/05-cron.sh","docs/evidence/17-log-retention.txt"],"lines":[[9.904,"단기로는 df와 du로 커진 파일을 찾고, 급증한 원인을 멈춥니다."],[13.985,"쓰고 있는 로그는 rm이 아니라 truncate로 비워야 공간이 돌아옵니다."],[18.787,"중기로는 7일 지난 로그를 압축하고, 30일 지난 압축본을 지웁니다."],[24.343,"80% 경고는 구현했고, 알림 연결과 별도 파티션은 앞으로 할 일입니다."]]},{"id":"outro","name":"마무리","group":"","question":"","start":514.606,"dur":8.618,"basis":[],"lines":[[0.8,"답변의 근거는 모두 저장소에서 확인할 수 있습니다."]]}];
+const REPO='https://github.com/newids/codyssey-b4-1/blob/main/',$=id=>document.getElementById(id),video=$('video');
+const esc=v=>v.replace(/[&<>"]/g,c=>`&#${c.charCodeAt(0)};`);
+const questions=SCENES.filter(s=>s.question),groups=[...new Set(questions.map(s=>s.id[0]))];
+let shown=-1,wanted=null;
+$('chapters').innerHTML=groups.map(g=>{const mine=questions.filter(s=>s.id[0]===g);
+  return `<div><h3>항목 ${g} ${mine[0].group}</h3><div>${mine.map(s=>`<button data-id="${s.id}" title="${esc(s.question)}"><b>${s.id}</b>${esc(s.name)}</button>`).join('')}</div></div>`}).join('');
+const chapterButtons=[...$('chapters').querySelectorAll('button')];
+/* 오른쪽의 질문, 답변, 근거 파일 */
+function describe(i){
+  if(i===shown)return;
+  shown=i;const s=SCENES[i];
+  $('group').textContent=s.question?`항목 ${s.id}`:s.name;$('question').textContent=s.question||'평가 항목 19개의 질문과 답변';
+  $('answer').innerHTML=s.lines.map(([at,line])=>`<li><button data-at="${s.start+at}">${esc(line)}</button></li>`).join('');
+  $('basis').innerHTML=s.basis.length?`<h3>근거</h3><ul>${s.basis.map(p=>`<li><a href="${REPO}${encodeURI(p)}">${esc(p)}</a></li>`).join('')}</ul>`:'';
+  chapterButtons.forEach(b=>b.setAttribute('aria-current',b.dataset.id===s.id));
+}
+function sync(){
+  const now=wanted??video.currentTime,i=Math.max(0,SCENES.findLastIndex(s=>s.start<=now+.01));describe(i);
+  const line=SCENES[i].lines.filter(l=>SCENES[i].start+l[0]<=now+.01).length-1;
+  [...$('answer').querySelectorAll('button')].forEach((b,k)=>b.setAttribute('aria-current',k===line));
+}
+/* 영상 정보를 아직 못 읽었으면 읽은 다음에 옮긴다 */
+function seek(at,play=true){
+  wanted=at;sync();
+  if(play)video.scrollIntoView({block:'nearest'});
+  const move=()=>{video.currentTime=at;wanted=null;if(play)video.play().catch(e=>{if(e.name!=='NotAllowedError'&&e.name!=='AbortError')throw e})};
+  video.readyState?move():video.addEventListener('loadedmetadata',move,{once:true});
+}
+const sceneOf=id=>SCENES.find(s=>s.id===id);
+const step=d=>seek(SCENES[Math.max(0,Math.min(SCENES.length-1,shown+d))].start);
+$('chapters').onclick=e=>{const b=e.target.closest('button');if(b)seek(sceneOf(b.dataset.id).start)};
+$('answer').onclick=e=>{const b=e.target.closest('button');if(b)seek(+b.dataset.at)};
+$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
+video.ontimeupdate=video.onseeking=sync;
+$('online').onerror=()=>{$('missing').hidden=false};
+/* 주소 끝에 #3-2처럼 붙이면 그 질문에서 시작한다 */
+// 멈춘 채로 열리므로, 음성이 시작되기 전이면서 질문 카드가 다 나온 시점을 보여 준다
+const CARD_SHOWN=.5,linked=()=>{const s=sceneOf(location.hash.slice(1));if(s)seek(s.start+CARD_SHOWN,false)};
+addEventListener('hashchange',linked);sync();linked();
+}
+</script>
+</body>
+</html>

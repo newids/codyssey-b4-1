@@ -13,8 +13,11 @@ assert_eq 0 "$RC" "재생기와 모션 그래픽이 증빙과 일치"
 OUT="$(cd "$REPO_ROOT" && PYTHONDONTWRITEBYTECODE=1 python3 tests/demo_sound_test.py 2>&1)"; RC=$?
 echo "$OUT"
 assert_eq 0 "$RC" "나레이션과 효과음이 장면 시각과 일치"
+OUT="$(cd "$REPO_ROOT" && PYTHONDONTWRITEBYTECODE=1 python3 tests/demo_evaluation_test.py 2>&1)"; RC=$?
+echo "$OUT"
+assert_eq 0 "$RC" "평가 항목 답변 영상이 원본 질문, 코드, 음성과 일치"
 if command -v node >/dev/null; then
-  for page in player/index.html video/index.html; do
+  for page in player/index.html video/index.html evaluation/index.html evaluation/stage.html; do
     sed -n '/^<script>/,/^<\/script>/p' "$REPO_ROOT/demo/$page" | sed '1d;$d' > "$TMP_ROOT/page.js"
     assert_eq 1 "$([[ -s "$TMP_ROOT/page.js" ]] && echo 1)" "$page 스크립트 추출"
     node --check "$TMP_ROOT/page.js"; assert_eq 0 "$?" "$page 스크립트 문법"

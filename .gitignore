@@ -9,4 +9,5 @@
 agent-app/
 # 녹화한 영상은 저장소에 두지 않는다. pages.yml이 녹화해 배포한다
 demo/video/*.mp4
+demo/evaluation/*.mp4
 __pycache__/

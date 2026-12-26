@@ -1,5 +1,5 @@
-# 시연 재생기(demo/player)와 가이드 영상(demo/video)을 GitHub Pages에 배포한다.
-# walkthrough.mp4는 저장소에 두지 않고 여기서 녹화한다. 영상에 영향을 주는 파일이 그대로면 캐시에 있는 영상을 쓴다.
+# 시연 재생기(demo/player), 가이드 영상(demo/video), 평가 항목 답변 영상(demo/evaluation)을 GitHub Pages에 배포한다.
+# mp4는 저장소에 두지 않고 여기서 녹화한다. 캐시가 영상마다 따로 있어, 내용이 바뀐 영상만 다시 녹화한다.
 # 저장소 Settings > Pages > Source가 "GitHub Actions"여야 한다.
 name: Deploy demo
 
@@ -10,6 +10,7 @@ on:
       - "demo/**"
       - "docs/evidence/**"
       - "docs/평가항목.md"
+      - "scripts/**"
       - "tests/demo_*.py"
       - "tests/test_demo.sh"
       - ".github/workflows/pages.yml"
@@ -43,24 +44,43 @@ jobs:
         with:
           path: demo/video/walkthrough.mp4
           key: video-${{ hashFiles('demo/video/index.html', 'demo/video/record_guide.py', 'demo/video/sound.py', 'demo/video/narration.py', 'demo/video/voice/**', '.github/workflows/pages.yml') }}
-      - name: Record video
-        if: steps.video.outputs.cache-hit != 'true'
+      # 녹화와 소리 코드는 demo/video의 것을 함께 쓴다. 그리기 도구(kit.js)는 stage.html에 들어 있다.
+      - name: Restore recorded evaluation video
+        id: evaluation
+        uses: actions/cache@v6
+        with:
+          path: demo/evaluation/evaluation.mp4
+          key: evaluation-${{ hashFiles('demo/evaluation/stage.html', 'demo/evaluation/record_evaluation.py', 'demo/evaluation/script.py', 'demo/evaluation/voice/**', 'demo/video/record_guide.py', 'demo/video/sound.py', 'demo/video/narration.py', '.github/workflows/pages.yml') }}
+      - name: Install recording tools
+        if: steps.video.outputs.cache-hit != 'true' || steps.evaluation.outputs.cache-hit != 'true'
         run: |
           sudo apt-get update -q
           sudo apt-get install -yq ffmpeg
           pip install -q playwright==1.66.1
           playwright install --with-deps chromium
-          python3 demo/video/record_guide.py
+      - name: Record video
+        if: steps.video.outputs.cache-hit != 'true'
+        run: python3 demo/video/record_guide.py
+      - name: Record evaluation video
+        if: steps.evaluation.outputs.cache-hit != 'true'
+        run: python3 demo/evaluation/record_evaluation.py
       # Pages는 매번 사이트 전체를 바꾸므로 mp4도 항상 넣는다.
       - name: Prepare site
         run: |
-          mkdir -p _site/video
+          mkdir -p _site/video _site/evaluation
           # 재생기가 사이트의 첫 화면이 되므로 서로를 가리키는 링크를 배포 주소에 맞춘다.
-          sed 's#\.\./video/index\.html#video/#g' demo/player/index.html > _site/index.html
-          sed 's#\.\./player/index\.html#../#g' demo/video/index.html > _site/video/index.html
+          sed -e 's#\.\./video/index\.html#video/#g' -e 's#\.\./evaluation/index\.html#evaluation/#g' demo/player/index.html > _site/index.html
+          for name in video evaluation; do
+            sed -e 's#\.\./player/index\.html#../#g' -e 's#\.\./video/index\.html#../video/#g' -e 's#\.\./evaluation/index\.html#../evaluation/#g' "demo/$name/index.html" > "_site/$name/index.html"
+          done
           cp demo/video/walkthrough.mp4 _site/video/
+          cp demo/evaluation/evaluation.mp4 _site/evaluation/
           grep -q 'href="video/"' _site/index.html
+          grep -q 'href="evaluation/"' _site/index.html
           grep -q 'href="../"' _site/video/index.html
+          grep -q 'href="../evaluation/"' _site/video/index.html
+          grep -q 'href="../"' _site/evaluation/index.html
+          grep -q 'href="../video/"' _site/evaluation/index.html
       - uses: actions/upload-pages-artifact@v5
         with:
           path: _site

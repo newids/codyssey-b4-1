@@ -61,3 +61,14 @@ function keystrokes(s){return[...s].reduce(({head,all},ch)=>{const c=ch.charCode
 const settle=u=>{const b=u-1;return .7*(1-Math.pow(1-u,5))+.3*(1+2.7*b*b*b+1.7*b*b)};
 /** 세로 방향으로만 흐린 글자. 여러 번 겹쳐 그리므로 모든 브라우저에서 같다. */
 function blurY(s,x,y,size,color,alpha,b){if(b<.4)return fade(alpha,()=>text(s,x,y,size,color,{w:700}));for(let i=-9;i<=9;i++)fade(alpha*.115*Math.exp(-i*i/40),()=>text(s,x,y+i*b*.24,size,color,{w:700}))}
+
+/* ---------- 카드와 표시 ---------- */
+/** 떠 있는 카드. 그림자가 있어 배경과 떨어져 보인다. */
+function card(x,y,w,h,r,fill,stroke,lw=2,lift=1){ctx.save();ctx.shadowColor='rgba(6,45,33,'+.14*lift+')';ctx.shadowBlur=26*lift;ctx.shadowOffsetY=9*lift;box(x,y,w,h,r,fill);ctx.restore();if(stroke)box(x,y,w,h,r,null,stroke,lw)}
+function cross(x,y,r,p,color){if(p<=0)return;const a=clamp(p*2),b=clamp(p*2-1);ctx.lineCap='round';line(x-r,y-r,x-r+2*r*a,y-r+2*r*a,color,r*.4);if(b>0)line(x+r,y-r,x+r-2*r*b,y-r+2*r*b,color,r*.4);ctx.lineCap='butt'}
+const bang=(x,y,r,color)=>{line(x,y-r,x,y+r*.25,color,r*.4);ctx.beginPath();ctx.arc(x,y+r*.85,r*.24,0,7);ctx.fillStyle=color;ctx.fill()};
+/** 결과 이름표: 상태마다 색과 아이콘이 함께 바뀐다 */
+const LOOK={ok:[C.tint,C.main],fail:[C.redT,C.red],warn:[C.warnT,C.warn]};
+function badge(s,cx,cy,size,kind,p){if(p<=0)return;const[bgc,fg]=LOOK[kind],w=width(s,size,{w:600})+size*2.6,h=size*1.9,k=lerp(.7,1,snappy(clamp(p)));fade(p*3,()=>{ctx.save();ctx.translate(cx,cy);ctx.scale(k,k);box(-w/2,-h/2,w,h,h/2,bgc,fg,2.5);const ix=-w/2+size*1.05;
+ if(kind==='ok')check(ix,-size*.08,size*.34,clamp(p*1.6-.4),fg);else if(kind==='fail')cross(ix,0,size*.26,clamp(p*1.6-.4),fg);else bang(ix,-size*.05,size*.36,fg);text(s,-w/2+size*1.75,2,size,fg,{w:600});ctx.restore()})}
+

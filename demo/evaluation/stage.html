@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>B4-1 평가 항목 답변 (녹화용 화면)</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>body{margin:0;background:#07382a}canvas{display:block;width:100vw;height:auto}</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script>
+const DATA={"scenes":[{"group":"","question":"","basis":[],"q":0,"id":"intro","name":"소개","start":0.0,"dur":8.912,"lines":[{"at":1.0,"text":"평가 항목 19개에 실제 코드와 실행 기록으로 답합니다."}]},{"id":"1-1","name":"SSH 포트와 root 차단","group":"구현 결과 확인","question":"SSH 포트가 20022로 변경되었고, Root 원격 접속이 차단되는가?","basis":["scripts/setup/01-ssh-firewall.sh","docs/evidence/01-sshd-config.txt","docs/evidence/03a-root-denied.txt"],"q":7.942,"start":8.912,"dur":21.471,"lines":[{"at":8.292,"text":"SSH 포트를 20022로, root 로그인을 no로 바꿨습니다."},{"at":12.618,"text":"먼저 백업하고, sshd -t로 문법을 검사한 뒤 재시작합니다."},{"at":16.616,"text":"일반 계정은 20022번으로 들어오고, root는 거부됩니다."}]},{"id":"1-2","name":"방화벽 허용 포트","group":"구현 결과 확인","question":"방화벽이 활성화되어있고(택1: UFW 또는 Firewalld), 20022/tcp와 15034/tcp만 허용되는가?","basis":["scripts/setup/01-ssh-firewall.sh","docs/evidence/03-firewall.txt"],"q":7.921,"start":30.383,"dur":24.943,"lines":[{"at":8.271,"text":"UFW를 켜고, 들어오는 연결은 기본으로 막았습니다."},{"at":12.313,"text":"허용한 포트는 SSH용 20022와 앱용 15034, 두 개입니다."},{"at":15.609,"text":"22번 규칙은 새 포트가 열린 것을 확인한 뒤에만 지웁니다."},{"at":20.278,"text":"먼저 지우면 서버에 다시 들어올 수 없기 때문입니다."}]},{"id":"1-3","name":"계정과 그룹","group":"구현 결과 확인","question":"agent-admin/dev/test 계정과 agent-common/core 그룹이 요구사항대로 구성되어있는가?","basis":["scripts/setup/02-users-groups-dirs.sh","docs/evidence/04-users-groups.txt","docs/evidence/07-permission-test.txt"],"q":7.952,"start":55.326,"dur":21.731,"lines":[{"at":8.302,"text":"agent-common에는 세 계정이 모두 들어갑니다."},{"at":11.4,"text":"agent-core에는 admin과 dev만 들어갑니다."},{"at":14.972,"text":"그래서 test는 공유 폴더에 쓸 수 있지만, 키와 로그는 열지 못합니다."}]},{"id":"1-4","name":"앱 부팅 5단계","group":"구현 결과 확인","question":"앱이 Boot Sequence 5단계 [OK]를 통과하고 \"Agent READY\"가 출력되는가?","basis":["scripts/setup/03-env-keyfile.sh","docs/evidence/09a-app-boot.txt","docs/evidence/09-keyfile.txt","docs/evidence/10-app-listen.txt"],"q":7.364,"start":77.057,"dur":26.684,"lines":[{"at":7.714,"text":"앱은 계정, 환경 변수, 키 파일, 포트, 로그 권한을 차례로 검사합니다."},{"at":13.026,"text":"다섯 단계가 모두 OK로 끝나고 Agent READY가 나왔습니다."},{"at":16.849,"text":"미션 문서의 키 이름과 달리, 앱은 secret.key를 찾습니다."},{"at":21.319,"text":"앱에 맞춰 secret.key를 만들었고, 15034 포트가 LISTEN 상태입니다."}]},{"id":"1-5","name":"비정상이면 exit 1","group":"구현 결과 확인","question":"monitor.sh가 프로세스/포트 상태를 점검하고, 비정상 상태에서 exit 1로 종료되는가?","basis":["scripts/monitor.sh","docs/evidence/12a-monitor-fail.txt","demo/capture/port-closed.txt"],"q":9.054,"start":103.741,"dur":22.937,"lines":[{"at":9.404,"text":"앱 프로세스를 먼저 찾고, 그다음 15034 포트를 확인합니다."},{"at":13.198,"text":"둘 중 하나라도 실패하면 바로 exit 1로 끝납니다."},{"at":17.234,"text":"실패 이유는 monitor.log가 아니라 monitor.error.log에 남습니다."}]},{"id":"1-6","name":"로그 형식과 누적","group":"구현 결과 확인","question":"/var/log/agent-app/monitor.log가 지정 포맷으로 누적 기록되는가?","basis":["scripts/monitor.sh","docs/evidence/13-monitor-log.txt","docs/evidence/15-cron-growth.txt"],"q":5.514,"start":126.678,"dur":19.516,"lines":[{"at":5.864,"text":"한 번 실행할 때마다 한 줄이 추가됩니다."},{"at":8.669,"text":"시각, PID, CPU, 메모리, 디스크 사용률이 늘 같은 순서로 들어갑니다."},{"at":15.031,"text":"이어 쓰기 때문에 이전 기록은 지워지지 않습니다."}]},{"id":"1-7","name":"cron 매분 실행","group":"구현 결과 확인","question":"cron 매분 실행으로 monitor.log가 자동 증가하는가?","basis":["scripts/setup/05-cron.sh","docs/evidence/14-crontab.txt","docs/evidence/15-cron-growth.txt"],"q":6.141,"start":146.194,"dur":21.201,"lines":[{"at":6.491,"text":"agent-admin의 crontab에 매분 실행으로 등록했습니다."},{"at":10.328,"text":"cron은 로그인 환경을 물려받지 않아 환경 변수 파일부터 읽습니다."},{"at":15.324,"text":"65초를 기다리자 monitor.log가 4줄에서 5줄로 늘었습니다."}]},{"id":"1-8","name":"로그 용량 관리","group":"구현 결과 확인","question":"monitor.log 용량관리(10MB/10개)가 설정되어 있고 동작을 설명할 수 있는가?","basis":["scripts/monitor.sh","demo/capture/rotation.txt"],"q":6.941,"start":167.395,"dur":24.081,"lines":[{"at":7.291,"text":"monitor.sh가 로그를 쓰기 직전에 파일 크기를 잽니다."},{"at":11.489,"text":"10MB 이상이면 이름에 날짜와 시각을 붙여 옮기고, 새 파일에 씁니다."},{"at":17.45,"text":"옮긴 파일은 최신 9개만 남겨, 현재 파일까지 최대 10개입니다."}]},{"id":"2-1","name":"프로세스와 포트 명령","group":"구현 방식 설명","question":"monitor.sh에서 프로세스 식별(pgrep/ps 등)과 포트 확인(ss/netstat 등)에 사용한 명령과 선택 이유를 설명할 수 있는가?","basis":["scripts/monitor.sh","docs/evidence/10-app-listen.txt"],"q":7.654,"start":191.476,"dur":29.122,"lines":[{"at":8.004,"text":"프로세스는 pgrep -f로 명령줄 전체에서 앱 이름을 찾습니다."},{"at":12.411,"text":"자기 자신은 빼고, 앱 포트를 열고 있는 PID를 먼저 고릅니다."},{"at":17.462,"text":"포트는 ss로 LISTEN 목록을 뽑아 주소 칸의 끝자리를 비교합니다."},{"at":22.98,"text":"ss가 없으면 netstat, 그것도 없으면 /dev/tcp로 확인합니다."}]},{"id":"2-2","name":"수집 방식과 로그 형식","group":"구현 방식 설명","question":"CPU/MEM/DISK 값을 어떤 방식으로 추출/파싱했고, 로그/포맷을 왜 그 형태로 고정했는지 설명할 수 있는가?","basis":["scripts/monitor.sh","scripts/report.sh","docs/evidence/12-monitor-run.txt","docs/evidence/16-report.txt"],"q":9.914,"start":220.598,"dur":30.382,"lines":[{"at":10.264,"text":"CPU는 /proc/stat을 1초 간격으로 두 번 읽어 차이로 계산합니다."},{"at":15.27,"text":"메모리는 MemAvailable로, 디스크는 df -P의 사용률 칸으로 구합니다."},{"at":20.567,"text":"모두 출력 모양이 일정해서 awk로 안정적으로 뽑을 수 있습니다."},{"at":24.707,"text":"로그는 한 줄 키:값으로 고정해 report.sh가 바로 통계를 냅니다."}]},{"id":"2-3","name":"소유자와 실행자","group":"구현 방식 설명","question":"소유자(agent-dev)와 실행자(agent-admin, cron) 권한 정책을 어떻게 만족시켰는지(소유/그룹/권한) 설명할 수 있는가?","basis":["scripts/setup/04-install-scripts.sh","docs/evidence/11-monitor-script.txt","docs/evidence/14-crontab.txt"],"q":7.536,"start":250.98,"dur":26.888,"lines":[{"at":7.886,"text":"소유자는 agent-dev, 그룹은 agent-core, 권한은 750입니다."},{"at":12.15,"text":"dev는 고칠 수 있고, admin은 그룹 권한으로 읽고 실행만 합니다."},{"at":17.52,"text":"core에 없는 test는 읽지도 실행하지도 못합니다."},{"at":21.553,"text":"cron도 agent-admin으로 돌기 때문에 같은 권한을 따릅니다."}]},{"id":"2-4","name":"로그 회전 구현","group":"구현 방식 설명","question":"용량 기반 로그 관리(10MB/10개)를 어떤 방식(logrotate/스크립트)으로 구현했는지 설명할 수 있는가?","basis":["scripts/monitor.sh"],"q":6.7,"start":277.868,"dur":27.922,"lines":[{"at":7.05,"text":"logrotate 대신 monitor.sh 안의 함수로 구현했습니다."},{"at":11.259,"text":"logrotate는 보통 하루 한 번 돌지만, 이 함수는 매분 크기를 봅니다."},{"at":16.328,"text":"wc로 재고, mv로 옮기고, ls로 정렬해 10번째부터 지웁니다."},{"at":21.827,"text":"flock으로 잠가, 수동 실행과 cron이 동시에 회전하지 않게 했습니다."}]},{"id":"3-1","name":"SSH 보안과 위협 모델","group":"원리 이해","question":"SSH 포트 변경과 Root 접속 차단이 왜 보안에 효과적인지 위협 모델 관점에서 설명할 수 있는가?","basis":["scripts/setup/01-ssh-firewall.sh","docs/evidence/03a-root-denied.txt","docs/qa/문제와-답변.md"],"q":8.8,"start":305.79,"dur":30.631,"lines":[{"at":9.15,"text":"가장 흔한 위협은 22번 포트에 비밀번호를 넣어 보는 자동화 봇입니다."},{"at":14.753,"text":"포트를 바꾸면 이런 시도가 줄지만, 포트 스캔까지 막지는 못합니다."},{"at":19.589,"text":"root는 이름이 알려져 있어, 비밀번호만 뚫리면 서버 전체를 잃습니다."},{"at":24.64,"text":"root를 막으면 계정 이름과 sudo 권한까지 따로 뚫어야 합니다."}]},{"id":"3-2","name":"최소 권한 원칙","group":"원리 이해","question":"api_keys와 로그 디렉토리를 agent-core로 제한한 이유를 \"최소 권한 원칙\"으로 설명할 수 있는가?","basis":["scripts/setup/02-users-groups-dirs.sh","docs/evidence/06-acl.txt","docs/evidence/07-permission-test.txt"],"q":8.793,"start":336.421,"dur":29.464,"lines":[{"at":9.143,"text":"최소 권한 원칙은 맡은 일에 꼭 필요한 권한만 주는 것입니다."},{"at":13.632,"text":"키와 로그가 필요한 계정은 운영하는 admin과 개발하는 dev뿐입니다."},{"at":18.098,"text":"그래서 test가 뚫려도 키와 로그까지 피해가 번지지 않습니다."},{"at":22.864,"text":"setgid와 기본 ACL로 새로 생기는 파일도 같은 제한을 물려받습니다."}]},{"id":"3-3","name":"경고와 장애의 분리","group":"원리 이해","question":"\"경고는 출력하되 종료하지 않는 항목\"(방화벽 비활성/임계치 초과)을 분리한 운영상의 이유를 설명할 수 있는가?","basis":["scripts/monitor.sh","docs/evidence/12-monitor-run.txt","docs/evidence/12a-monitor-fail.txt"],"q":8.371,"start":365.885,"dur":29.316,"lines":[{"at":8.721,"text":"프로세스나 포트가 죽은 것은 서비스가 멈춘 장애라서 exit 1입니다."},{"at":13.883,"text":"방화벽 비활성이나 임계값 초과는, 돌아가지만 주의할 상태입니다."},{"at":19.112,"text":"이때 종료하면 정작 문제가 생긴 순간의 수치가 남지 않습니다."},{"at":23.62,"text":"그래서 경고만 출력하고, 기록까지 마친 뒤 exit 0으로 끝냅니다."}]},{"id":"3-4","name":"> 와 >> 의 차이","group":"원리 이해","question":"리다이렉션 기호 >와 >>의 차이를 설명하고, 로그 누적에 >>가 필요한 이유를 설명할 수 있는가?","basis":["scripts/monitor.sh","docs/evidence/13-monitor-log.txt"],"q":9.274,"start":395.201,"dur":25.861,"lines":[{"at":9.624,"text":">는 파일을 비우고 처음부터 새로 씁니다."},{"at":13.067,"text":">>는 기존 내용을 두고 맨 끝에 덧붙입니다."},{"at":16.835,"text":"매분 >로 쓰면 언제 열어 봐도 마지막 한 줄뿐입니다."},{"at":21.158,"text":"그래서 >>로 쌓고, 크기는 10MB 회전으로 관리합니다."}]},{"id":"4-1","name":"웹 서버로 바꾼다면","group":"응용과 장애 대응","question":"모니터링 대상이 웹 서버(Nginx 등)로 바뀐다면, monitor.sh에서 바꿔야 할 핵심 포인트(프로세스/포트/로그/임계값)를 설명할 수 있는가?","basis":["scripts/monitor.sh","docs/평가항목.md"],"q":9.708,"start":421.062,"dur":29.875,"lines":[{"at":10.058,"text":"프로세스 이름과 로그 경로는 환경 변수로 바꿀 수 있습니다."},{"at":14.243,"text":"포트 변수는 하나라서, 80과 443을 함께 보려면 검사를 늘려야 합니다."},{"at":19.044,"text":"임계값은 스크립트 안의 상수이니, 평소 부하에 맞춰 직접 고칩니다."},{"at":24.274,"text":"curl로 HTTP 200까지 확인하면 응답이 멈춘 상태도 잡을 수 있습니다."}]},{"id":"4-2","name":"포트가 안 열릴 때","group":"응용과 장애 대응","question":"\"프로세스는 살아있는데 포트가 안 열리는 상황\"을 발견했다면, 원인 후보와 확인 순서를 설명할 수 있는가?","basis":["scripts/monitor.sh","demo/capture/port-closed.txt","docs/평가항목.md"],"q":10.151,"start":450.937,"dur":32.273,"lines":[{"at":10.501,"text":"이 상황에서 monitor.sh는 포트 검사에 실패하고 exit 1을 냅니다."},{"at":16.523,"text":"초기화 지연, 포트 선점, 잘못된 포트 값, 권한 오류를 의심합니다."},{"at":21.717,"text":"포트, 앱 로그, 환경 변수, 프로세스 상태 순서로 확인합니다."},{"at":26.152,"text":"방화벽은 LISTEN 상태를 바꾸지 않으니 앱 쪽에서 찾습니다."}]},{"id":"4-3","name":"디스크가 찰 위험","group":"응용과 장애 대응","question":"로그가 급증해 디스크가 가득 찰 위험이 있다면, 운영자가 취할 대응(단기/중기)을 설명할 수 있는가?","basis":["scripts/log_retention.sh","scripts/monitor.sh","scripts/setup/05-cron.sh","docs/evidence/17-log-retention.txt"],"q":9.554,"start":483.21,"dur":31.396,"lines":[{"at":9.904,"text":"단기로는 df와 du로 커진 파일을 찾고, 급증한 원인을 멈춥니다."},{"at":13.985,"text":"쓰고 있는 로그는 rm이 아니라 truncate로 비워야 공간이 돌아옵니다."},{"at":18.787,"text":"중기로는 7일 지난 로그를 압축하고, 30일 지난 압축본을 지웁니다."},{"at":24.343,"text":"80% 경고는 구현했고, 알림 연결과 별도 파티션은 앞으로 할 일입니다."}]},{"group":"","question":"","basis":[],"q":0,"id":"outro","name":"마무리","start":514.606,"dur":8.618,"lines":[{"at":0.8,"text":"답변의 근거는 모두 저장소에서 확인할 수 있습니다."}]}],"sshd":["Port 20022","PermitRootLogin no","port 20022","permitrootlogin no"],"ssh":["❯ ssh -p 20022 ubuntu@192.168.64.2","Welcome to Ubuntu 26.04.1 LTS (GNU/Linux 7.0.0-43-generic aarch64)","❯ ssh -p 20022 root@192.168.64.2","Permission denied, please try again."],"ufw":["Status: active","Default: deny (incoming), allow (outgoing), disabled (routed)","20022/tcp ALLOW IN Anywhere # SSH (b4-1)","15034/tcp ALLOW IN Anywhere # Agent APP (b4-1)"],"groups":["agent-common:x:1001:agent-admin,agent-dev,agent-test","agent-core:x:1002:agent-admin,agent-dev"],"perm":["OK","cat: /home/agent-admin/agent-app/api_keys/t_secret.key: Permission denied","ls: cannot open directory '/var/log/agent-app': Permission denied"],"acl":["# flags: -s-","group:agent-core:rwx","default:group:agent-core:rwx","default:other::---"],"keyline":"-rw-rw----+ 1 agent-admin agent-core   19 Nov 19 13:22 secret.key","boot":["[1/5] Checking User Account               [OK]","[2/5] Verifying Environment Variables     [OK]","[3/5] Checking Required Files             [OK]","[4/5] Checking Port Availability          [OK]","[5/5] Verifying Log Permission            [OK]"],"verified":"Verified 'secret.key' with correct key string.","ready":"All Boot Checks Passed!","listen":"tcp LISTEN 0 1 0.0.0.0:15034 0.0.0.0:* users:((\"agent-app-linux\",pid=32206,fd=4))","fail":["[FAIL] process 'agent_app\\.py|agent-app-linux' is not running","exit=1"],"closed":["[FAIL] TCP port 15034 is not in LISTEN state","exit=1","[2026-12-24 08:37:42] HEALTH_CHECK_FAIL TCP port 15034 is not in LISTEN state"],"stuck":["$ $AGENT_HOME/bin/monitor.sh; echo exit=$?","  Checking process 'agent_app.py|agent-app-linux'... [OK] (PID: 3574)","  Checking port 15034... [FAIL]","exit=1"],"log":["[2026-11-19 13:34:36] PID:21857 CPU:4.8% MEM:21.1% DISK_USED:25%","[2026-11-19 13:36:24] PID:21857 CPU:3.1% MEM:21.2% DISK_USED:25%","[2026-11-19 13:46:02] PID:21857 CPU:0.3% MEM:16.8% DISK_USED:25%","[2026-11-19 13:47:02] PID:21857 CPU:5.3% MEM:24.1% DISK_USED:25%","[2026-11-19 13:48:02] PID:21857 CPU:4.6% MEM:19.5% DISK_USED:25%"],"cron":"* * * * * [ -r /etc/profile.d/agent-env.sh ] && . /etc/profile.d/agent-env.sh; MONITOR_SKIP_REPORT=1 /home/agent-admin/agent-app/bin/monitor.sh >/dev/null 2>>/var/log/agent-app/monitor.cron.log","ticks":["17:29","17:30","17:31","17:32","17:33"],"grown":["4","5"],"run":{"cpu":"3.1","mem":"21.2","disk":"25","warning":"  [WARNING] MEM threshold exceeded (21.2% > 10%)","appended":"[INFO] Log appended: /var/log/agent-app/monitor.log","exit":"exit=0"},"stats":{"avg":"4.4%","max":"7.0%","n":"106줄"},"kept":["monitor.20261224_083745.log","monitor.20261119_000000.log","monitor.20261118_000000.log","monitor.20261117_000000.log","monitor.20261116_000000.log","monitor.20261115_000000.log","monitor.20261114_000000.log","monitor.20261113_000000.log","monitor.20261112_000000.log","monitor.20261111_000000.log"],"rotate":["rotate_log_if_needed() {   # rotate_log_if_needed [파일] (기본: monitor.log)","  local target=\"${1:-$LOG_FILE}\" size","  size=\"$(file_size_bytes \"$target\")\"","  (( size < LOG_MAX_BYTES )) && return 0","  local base dir rotated","  dir=\"$(dirname \"$target\")\"","  base=\"$(basename \"$target\" .log)\"","  rotated=\"${dir}/${base}.$(date '+%Y%m%d_%H%M%S').log\"","  [[ -e \"$rotated\" ]] && rotated=\"${dir}/${base}.$(date '+%Y%m%d_%H%M%S')_$$.log\"","  mv -f \"$target\" \"$rotated\"","  echo \"  [INFO] Log rotated: ${rotated}\"","  # 회전본은 최신순으로 (LOG_KEEP_FILES - 1)개만 유지, 나머지 삭제","  local keep=$((LOG_KEEP_FILES - 1))","  ls -1t \"${dir}/${base}\".[0-9]*_[0-9]*.log 2>/dev/null | tail -n +$((keep + 1)) | while read -r old; do","    rm -f -- \"$old\" && echo \"  [INFO] Old log removed: ${old}\"","  done","}"],"code":{"size":"(( size < LOG_MAX_BYTES )) && return 0","move":"mv -f \"$target\" \"$rotated\"","keep":"ls -1t \"${dir}/${base}\".[0-9]*_[0-9]*.log 2>/dev/null | tail -n +$((keep + 1)) | while read -r old; do"},"lock":["{ exec 9>>\"${lock_dir}/.monitor.lock\"; } 2>/dev/null || return 0","if ! flock -w 5 9; then","echo \"[FAIL] another monitor.sh is still running (lock timeout)\" >&2"],"script":"-rwxr-x--- 1 agent-dev agent-core 10916 Nov 19 13:34 monitor.sh","retention":["[2026-11-19 15:41:15] [INFO] no *.log files older than 7 days in /var/log/agent-app","[2026-11-19 15:41:15] [INFO] no *.gz archives older than 30 days in /var/log/monitor/agent-app/archive"]};
+/* 그리기 도구. codyssey-b5-1의 가이드 필름에서 가져와 색과 이름을 이 필름에 맞췄다.
+ * 화면은 시각 t만으로 정해지므로 어느 지점이든 바로 그릴 수 있다. */
+const W=1920,H=1080,cv=document.getElementById('c'),ctx=cv.getContext('2d');
+const C={main:'#0a6b4e',deep:'#07382a',bg:'#eef4f1',white:'#ffffff',ink:'#0d1a15',mute:'#4d6057',line:'#c0d2c9',tint:'#d0eadf',red:'#c01f2d',redT:'#ffe0e2',warn:'#875000',warnT:'#ffe9c6',pale:'#9fd6bf'};
+const SANS='"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif',MONO='"IBM Plex Mono",Menlo,Consolas,"IBM Plex Sans KR",monospace';
+const clamp=x=>Math.max(0,Math.min(1,x)),lerp=(a,b,p)=>a+(b-a)*p;
+const ease=p=>p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2,out=p=>1-Math.pow(1-p,4);
+const seg=(t,a,b,f=ease)=>f(clamp((t-a)/(b-a)));
+function mix(a,b,p){const h=s=>[1,3,5].map(i=>parseInt(s.slice(i,i+2),16)),x=h(a),y=h(b);return'rgb('+x.map((v,i)=>Math.round(lerp(v,y[i],p)))+')'}
+function fade(a,fn){if(a<=.003)return;ctx.save();ctx.globalAlpha*=Math.min(1,a);fn();ctx.restore()}
+function box(x,y,w,h,r,fill,stroke,lw=2,dash){w=Math.max(0,w);h=Math.max(0,h);r=Math.min(r,w/2,h/2);ctx.beginPath();if(CAM){trace(outline(x,y,w,h,r));ctx.closePath();const k=proj(x+w/2,y+h/2)[2];lw*=k;dash=dash&&dash.map(n=>n*k)}else ctx.roundRect(x,y,w,h,r);if(fill){ctx.fillStyle=fill;ctx.fill()}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=lw;ctx.setLineDash(dash||[]);ctx.stroke();ctx.setLineDash([])}}
+function text(s,x,y,size,color=C.ink,o={}){ctx.font=(o.w||500)+' '+size+'px '+(o.mono?MONO:SANS);ctx.textAlign=o.a||'left';ctx.textBaseline=o.b||'middle';ctx.fillStyle=color;if(CAM)textOnPlane(s,x,y,o.a);else ctx.fillText(s,x,y)}
+function width(s,size,o={}){ctx.font=(o.w||500)+' '+size+'px '+(o.mono?MONO:SANS);return ctx.measureText(s).width}
+function line(x1,y1,x2,y2,color,lw=3,dash){if(CAM){[x1,y1]=proj(x1,y1);const q=proj(x2,y2);[x2,y2]=q;lw*=q[2]}ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.strokeStyle=color;ctx.lineWidth=lw;ctx.setLineDash(dash||[]);ctx.stroke();ctx.setLineDash([])}
+function arrow(x1,y1,x2,y2,color,lw=3,s=11){const a=Math.atan2(y2-y1,x2-x1);line(x1,y1,x2-Math.cos(a)*s*.7,y2-Math.sin(a)*s*.7,color,lw);const tip=[[x2,y2],...[.5,-.5].map(d=>[x2-Math.cos(a+d)*s*1.3,y2-Math.sin(a+d)*s*1.3])];ctx.beginPath();trace(CAM?tip.map(q=>proj(...q)):tip);ctx.closePath();ctx.fillStyle=color;ctx.fill()}
+function check(x,y,r,p,color=C.white){if(p<=0)return;const q=clamp(p*2),pts=[[x-r,y],[x-r+r*.75*q,y+r*.7*q],...(p>.5?[[lerp(x-r*.25,x+r,p*2-1),lerp(y+r*.7,y-r*.7,p*2-1)]]:[])];
+ ctx.beginPath();trace(CAM?pts.map(a=>proj(...a)):pts);ctx.strokeStyle=color;ctx.lineWidth=r*.36*(CAM?proj(x,y)[2]:1);ctx.lineCap=ctx.lineJoin='round';ctx.stroke();ctx.lineCap='butt'}
+const F=1/30;
+const fall=p=>p*p*(1.9-.9*p),snappy=p=>1-Math.pow(1-p,5);
+const pulse=(t,a,b,c)=>t<b?seg(t,a,b):1-seg(t,b,c);
+
+/* ---------- 카메라. view 안에서는 box, line, text가 원근 투영을 거친다. ---------- */
+let CAM=null,LIFT=0;
+/** px,py: 바라보는 평면 위의 점, sx,sy: 그 점이 놓일 화면 위치, rx,ry,rz: 기울기(도), d: 거리, s: 배율 */
+function view(o,fn){const k=Math.PI/180,c={d:1800,s:1,rx:0,ry:0,rz:0,...o},before=CAM;
+ CAM={...c,cx:Math.cos(c.rx*k),nx:Math.sin(c.rx*k),cy:Math.cos(c.ry*k),ny:Math.sin(c.ry*k),cz:Math.cos(c.rz*k),nz:Math.sin(c.rz*k)};
+ try{fn()}finally{CAM=before}}
+/** 평면에서 z만큼 띄워서 그린다 */
+function raise(z,fn){const before=LIFT;LIFT=before+z;try{fn()}finally{LIFT=before}}
+function proj(x,y){const c=CAM,a=(x-c.px)*c.s,b=(y-c.py)*c.s,z=LIFT*c.s,X=a*c.cz-b*c.nz,Y=a*c.nz+b*c.cz;
+ const X2=X*c.cy+z*c.ny,Z=z*c.cy-X*c.ny,f=c.d/Math.max(c.d*.15,c.d-(Y*c.nx+Z*c.cx));
+ return[c.sx+X2*f,c.sy+(Y*c.cx-Z*c.nx)*f,f*c.s]}
+/** 둥근 사각형의 테두리를 투영한 점들 */
+function outline(x,y,w,h,r){const pts=[];[[x+w-r,y+r,-90],[x+w-r,y+h-r,0],[x+r,y+h-r,90],[x+r,y+r,180]].forEach(([cx,cy,a])=>{for(let i=0;i<=5;i++){const q=(a+i*18)*Math.PI/180;pts.push(proj(cx+Math.cos(q)*r,cy+Math.sin(q)*r))}});return pts}
+function trace(pts){pts.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]))}
+/** 글자마다 그 자리의 기울기를 적용해 그린다. 벡터로 그리므로 확대해도 선명하다. */
+function textOnPlane(s,x,y,a){const w=ctx.measureText(s).width,x0=x-(a==='center'?w/2:a==='right'?w:0);ctx.textAlign='left';
+ [...s].reduce((head,ch)=>{const gx=x0+ctx.measureText(head).width,p=proj(gx,y);
+  if(p[0]>-200&&p[0]<W+200&&p[1]>-200&&p[1]<H+200){const u=proj(gx+1,y),v=proj(gx,y+1);ctx.save();ctx.transform(u[0]-p[0],u[1]-p[1],v[0]-p[0],v[1]-p[1],p[0],p[1]);ctx.fillText(ch,0,0);ctx.restore()}
+  return head+ch},'')}
+/** 흐린 그림자. 도형은 화면 밖에 그리고 그림자만 안으로 옮겨 온다. */
+function shadow(pts,blur,alpha){const m=ctx.getTransform().a||1,far=8000;ctx.save();ctx.shadowColor='rgba(6,45,33,'+alpha+')';ctx.shadowBlur=blur*2*m;ctx.shadowOffsetX=far;ctx.translate(-far/m,0);ctx.beginPath();trace(pts);ctx.closePath();ctx.fillStyle='#000';ctx.fill();ctx.restore()}
+/** 바닥에 남는 그림자 두 겹. 높이 뜰수록 크고 흐리고 옅어지며 빛의 반대쪽으로 밀린다. */
+function ground(x,y,w,h,r,z,H){const k=clamp(z/H),g=k*w*.05;
+ shadow(outline(x-g+k*10,y-g+k*22,w+g*2,h+g*2,r+g),lerp(3,18,k),lerp(.32,.16,k));
+ shadow(outline(x-g*2+k*26,y-g*2+k*50,w+g*4,h+g*4,r+g*2),lerp(10,40,k),lerp(.09,.2,k))}
+/** 화면 위쪽(먼 곳)을 흐리게 해 얕은 초점을 만든다. filter가 없는 브라우저에서는 넘어간다. */
+const HAZE=document.createElement('canvas');HAZE.width=W;HAZE.height=H;
+function farBlur(depth,px){const g=HAZE.getContext('2d');if(!('filter'in g)||px<.3)return;
+ g.globalCompositeOperation='source-over';g.clearRect(0,0,W,H);g.filter='blur('+px+'px)';g.drawImage(cv,0,0,W,depth,0,0,W,depth);g.filter='none';
+ g.globalCompositeOperation='destination-in';const m=g.createLinearGradient(0,0,0,depth);m.addColorStop(0,'#000');m.addColorStop(.45,'#000');m.addColorStop(1,'transparent');g.fillStyle=m;g.fillRect(0,0,W,H);ctx.drawImage(HAZE,0,0)}
+/** 곡선을 점으로 나눠 길이 비율 p까지만 그릴 수 있게 한다 */
+function curve(a,b,c,d,n=36){return Array.from({length:n+1},(_,i)=>{const t=i/n,u=1-t;return[0,1].map(k=>u*u*u*a[k]+3*u*u*t*b[k]+3*u*t*t*c[k]+t*t*t*d[k])})}
+function strokePath(pts,p,color,lw,dash,offset=0){if(p<=0)return;const n=(pts.length-1)*p,i=Math.floor(n),part=pts.slice(0,i+1);if(i<pts.length-1)part.push([0,1].map(k=>lerp(pts[i][k],pts[i+1][k],n-i)));
+ ctx.beginPath();trace(part);ctx.strokeStyle=color;ctx.lineWidth=lw;ctx.lineCap='round';ctx.lineJoin='round';ctx.setLineDash(dash||[]);ctx.lineDashOffset=offset;ctx.stroke();ctx.setLineDash([]);ctx.lineDashOffset=0;ctx.lineCap='butt'}
+
+/* ---------- 글자 ---------- */
+const CHO='ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ';
+/** 한글을 자판으로 치는 순서(초성, 중성, 종성)대로 만든 중간 모습들 */
+function keystrokes(s){return[...s].reduce(({head,all},ch)=>{const c=ch.charCodeAt(0)-0xac00,jong=c%28,forms=c<0||c>11171?[ch]:[CHO[Math.floor(c/588)],String.fromCharCode(0xac00+c-jong),...(jong?[ch]:[])];return{head:head+ch,all:[...all,...forms.map(f=>head+f)]}},{head:'',all:['']}).all}
+const settle=u=>{const b=u-1;return .7*(1-Math.pow(1-u,5))+.3*(1+2.7*b*b*b+1.7*b*b)};
+/** 세로 방향으로만 흐린 글자. 여러 번 겹쳐 그리므로 모든 브라우저에서 같다. */
+function blurY(s,x,y,size,color,alpha,b){if(b<.4)return fade(alpha,()=>text(s,x,y,size,color,{w:700}));for(let i=-9;i<=9;i++)fade(alpha*.115*Math.exp(-i*i/40),()=>text(s,x,y+i*b*.24,size,color,{w:700}))}
+
+/* ---------- 카드와 표시 ---------- */
+/** 떠 있는 카드. 그림자가 있어 배경과 떨어져 보인다. */
+function card(x,y,w,h,r,fill,stroke,lw=2,lift=1){ctx.save();ctx.shadowColor='rgba(6,45,33,'+.14*lift+')';ctx.shadowBlur=26*lift;ctx.shadowOffsetY=9*lift;box(x,y,w,h,r,fill);ctx.restore();if(stroke)box(x,y,w,h,r,null,stroke,lw)}
+function cross(x,y,r,p,color){if(p<=0)return;const a=clamp(p*2),b=clamp(p*2-1);ctx.lineCap='round';line(x-r,y-r,x-r+2*r*a,y-r+2*r*a,color,r*.4);if(b>0)line(x+r,y-r,x+r-2*r*b,y-r+2*r*b,color,r*.4);ctx.lineCap='butt'}
+const bang=(x,y,r,color)=>{line(x,y-r,x,y+r*.25,color,r*.4);ctx.beginPath();ctx.arc(x,y+r*.85,r*.24,0,7);ctx.fillStyle=color;ctx.fill()};
+/** 결과 이름표: 상태마다 색과 아이콘이 함께 바뀐다 */
+const LOOK={ok:[C.tint,C.main],fail:[C.redT,C.red],warn:[C.warnT,C.warn]};
+function badge(s,cx,cy,size,kind,p){if(p<=0)return;const[bgc,fg]=LOOK[kind],w=width(s,size,{w:600})+size*2.6,h=size*1.9,k=lerp(.7,1,snappy(clamp(p)));fade(p*3,()=>{ctx.save();ctx.translate(cx,cy);ctx.scale(k,k);box(-w/2,-h/2,w,h,h/2,bgc,fg,2.5);const ix=-w/2+size*1.05;
+ if(kind==='ok')check(ix,-size*.08,size*.34,clamp(p*1.6-.4),fg);else if(kind==='fail')cross(ix,0,size*.26,clamp(p*1.6-.4),fg);else bang(ix,-size*.05,size*.36,fg);text(s,-w/2+size*1.75,2,size,fg,{w:600});ctx.restore()})}
+
+
+/* 질문 카드, 머리말, 자막과 장면에서 함께 쓰는 부품. 기본 그리기 도구는 ../video/kit.js에 있다.
+ * 레시피 이름은 github.com/Vincentwei1021/video-shotcraft(Apache-2.0)의 문서를 가리킨다. */
+const QUIZ=DATA.scenes.filter(s=>s.question),GROUP=[...new Set(QUIZ.map(s=>s.id[0]))];
+const BODY={},HITS={};           // 항목 번호별 답변 그림과 효과음 [문장 순서, 시차, 종류, 음]
+const DARK='#0d1a15',MINT='#7fd9b3',CODE='#dcebe3';
+const P=(t,at,d=.45)=>seg(t,at,at+d,out);
+const rise=(t,at,fn,dy=22)=>{const p=P(t,at);if(p>0)fade(p,()=>{ctx.save();ctx.translate(0,(1-p)*dy);fn();ctx.restore()})};
+const during=(t,a,b,fn,d=.3)=>fade(seg(t,a,a+d)*(1-seg(t,b-d,b)),fn);
+/** 폭을 넘는 글자는 화면에서 잘리는 대신 바로 오류를 낸다 */
+function label(s,x,y,size,max,color=C.ink,o={}){const w=width(s,size,o);if(w>max)throw new Error('글자가 칸보다 깁니다('+Math.round(w)+' > '+max+'): '+s);text(s,x,y,size,color,o)}
+const wrap=(s,size,max,o)=>s.split(' ').reduce((rows,word)=>{const last=rows[rows.length-1],next=last?last+' '+word:word;return last&&width(next,size,o)<=max?[...rows.slice(0,-1),next]:[...rows,word]},[]);
+/** 정한 줄 수에 들어가는 가장 큰 글자를 고르고, 마지막 줄에 한 낱말만 남지 않게 줄 길이를 고른다 */
+function fitted(s,sizes,max,rows,o={w:600}){for(const size of sizes){const lines=wrap(s,size,max,o);if(lines.length>rows||lines.some(l=>width(l,size,o)>max))continue;
+  let m=max,best=lines;while(lines.length>1&&(m-=20)>max*.4){const next=wrap(s,size,m,o);if(next.length>lines.length||next.some(l=>width(l,size,o)>m))break;best=next}return{size,lines:best}}throw new Error('글이 너무 깁니다: '+s)}
+const cut=(s,size,max)=>{if(width(s,size,{mono:1})<=max)return s;let n=s.length;while(width(s.slice(0,n)+' …',size,{mono:1})>max)n--;return s.slice(0,n)+' …'};
+
+/** 제목이 붙은 흰 카드 */
+function panel(x,y,w,h,title,o={}){card(x,y,w,h,20,o.fill||C.white,o.edge||C.line,o.lw||2);if(title)label(title,x+32,y+42,30,w-64,o.ink||C.ink,{w:700})}
+/** 터미널. 원본 줄이 길면 끝에 …를 붙인다. rows: 글자 또는 {s, at, c} */
+function term(x,y,w,rows,t=99,o={}){const size=o.size||26,step=size*1.62,h=rows.length*step+40;card(x,y,w,h,16,DARK);
+ rows.forEach((r,i)=>{const row=typeof r==='string'?{s:r}:r;if(row.hot)fade(P(t,row.hot,.3),()=>box(x+12,y+20+i*step,w-24,step,8,'#1f4a3a'));fade(row.at===undefined?1:P(t,row.at,.3),()=>text(cut(row.s,size,w-56),x+28,y+20+step*(i+.5)+1,size,row.c||(/^[❯$]/.test(row.s)?C.white:CODE),{mono:1,w:row.w||500}))});return h}
+const TONE={ok:[C.tint,C.main],bad:[C.redT,C.red],warn:[C.warnT,C.warn],plain:[C.white,C.ink],dark:[C.main,C.white]};
+/** 알약 이름표. 왼쪽 위가 아니라 가운데 좌표를 받는다. */
+function pill(s,cx,cy,size=28,tone='ok',o={}){const[bg,ink]=TONE[tone],w=o.width||width(s,size,{w:600,mono:o.mono})+size*1.5,h=size*1.8;box(cx-w/2,cy-h/2,w,h,h/2,bg,tone==='plain'?C.line:ink,2);text(s,cx,cy+1,size,ink,{w:600,a:'center',mono:o.mono});return w}
+/** 실제 기록이 아닌 그림과 다른 환경의 기록에는 오른쪽 위에 표시를 붙인다 */
+const NOTE={demo:'이해를 돕는 예시',plan:'변경 계획 (구현하지 않음)',box:'컨테이너에서 재현한 기록',idea:'개념 그림'};
+function note(kind,x=1820,y=222){const s=NOTE[kind],w=width(s,26,{w:600})+44;pill(s,x-w/2,y,26,'warn',{width:w})}
+const source=(s,x,y,o)=>text(s,x,y,26,C.mute,{mono:1,...o});
+/** 계정 이름표 */
+function person(id,x,y,w=230,tone='plain'){const[bg,ink]=TONE[tone],h=84;card(x-w/2,y-h/2,w,h,16,bg,tone==='plain'?C.main:ink,3);
+ ctx.fillStyle=tone==='plain'?C.main:ink;[[y-13,11,0,7],[y+22,19,Math.PI,0]].forEach(([cy,r,a,z])=>{ctx.beginPath();ctx.arc(x-w/2+44,cy,r,a,z);ctx.fill()});text(id,x-w/2+78,y+1,32,ink,{w:700})}
+function mark(x,y,r,p,ok=true){if(p<=0)return;const k=snappy(clamp(p*1.3));ctx.beginPath();ctx.arc(x,y,r*k,0,7);ctx.fillStyle=ok?C.main:C.red;ctx.fill();ok?check(x,y,r*.46,clamp(p*1.6-.5),C.white):cross(x,y,r*.34,clamp(p*1.6-.5),C.white)}
+
+/* ---------- 질문 카드: 번호와 질문 전문을 보여 준 뒤 위로 나간다. 답변은 카드가 다 나간 뒤에 그린다. ---------- */
+const SHUT=.5;
+function askCard(s,t){const n=QUIZ.indexOf(s),{size,lines}=fitted(s.question,[66,60,54,48],1700,3);ctx.fillStyle=C.deep;ctx.fillRect(0,0,W,H);
+ rise(t,.1,()=>{text('항목 '+s.id[0]+'. '+s.group,100,168,42,C.pale,{w:600});text(s.id,92,352,220,C.white,{mono:1,w:600})});
+ lines.forEach((l,i)=>rise(t,.3+i*.12,()=>text(l,100,560+i*size*1.42,size,C.white,{w:600})));
+ QUIZ.forEach((q,i)=>box(100+i*62+GROUP.indexOf(q.id[0])*30,944,48,12,6,i===n?C.white:i<n?'#4fae88':'#1d5a46'));
+ text((n+1)+' / '+QUIZ.length,1820,950,34,C.pale,{mono:1,a:'right'})}
+function heading(s){const{size,lines}=fitted(s.question,[34,31,29],1580,2);box(100,62,122,68,16,C.main);text(s.id,161,97,38,C.white,{mono:1,w:600,a:'center'});
+ lines.forEach((l,i)=>text(l,252,(lines.length>1?76:97)+i*size*1.36,size,C.ink,{w:600}))}
+const lineAt=(s,t)=>s.lines.reduce((k,l,i)=>l.at<=t?i:k,-1);
+function subtitle(s,t,color=C.ink){const i=lineAt(s,t);if(i<0)return;const l=s.lines[i],{size}=fitted(l.text,[40,38,36],1720,1);fade(P(t,l.at),()=>text(l.text,W/2,1006,size,color,{w:600,a:'center'}))}
+function drawItem(s,t){const a=t-s.q;ctx.fillStyle=C.bg;ctx.fillRect(0,0,W,H);
+ if(a>0)fade(seg(a,0,.3)*(1-seg(t,s.dur-.4,s.dur-.05)),()=>{heading(s);BODY[s.id](t,s.lines.map(l=>l.at));box(100,956,1720,100,20,C.white,C.line);subtitle(s,t)});
+ if(a<0){const y=-H*seg(t,s.q-SHUT,s.q-.03);ctx.save();ctx.translate(0,y);askCard(s,t);ctx.restore()}}
+
+/* ---------- 소개: 쓰던 말을 지우고 고쳐 쓴다 (typewriter-moves) ---------- */
+const FIRST='동작합니다',SECOND='이유까지 답합니다',T0=1,T1=T0+FIRST.length*.13+.55,T2=T1+FIRST.length*.07,T3=T2+SECOND.length*.11;
+const typed=t=>t<T1?FIRST.slice(0,Math.max(0,Math.floor((t-T0)/.13))):t<T2?FIRST.slice(0,Math.max(0,FIRST.length-Math.ceil((t-T1)/.07))):SECOND.slice(0,Math.floor((t-T2)/.11));
+function drawIntro(s,t){ctx.fillStyle=C.deep;ctx.fillRect(0,0,W,H);rise(t,.1,()=>{text('B4-1 평가 항목 답변',100,170,44,C.pale,{w:600});text('이 서버는',100,320,116,C.white,{w:700})});
+ const now=typed(t);text(now,100,480,116,C.white,{w:700});if(t>.6&&t<T3+1&&(t<T3||Math.floor(t*4)%2===0))box(112+width(now,116,{w:700}),426,9,108,3,C.pale);
+ GROUP.forEach((g,i)=>{const mine=QUIZ.filter(q=>q.id[0]===g),x=100+i*438;rise(t,T3-.6+i*.15,()=>{box(x,640,406,196,20,null,C.pale,2);text('항목 '+g,x+32,700,32,C.pale,{w:600});text(mine.length+'개',x+374,700,32,C.white,{w:600,a:'right'});text(mine[0].group,x+32,762,40,C.white,{w:700});mine.forEach((_,k)=>box(x+32+k*42,798,32,10,5,'#4fae88'))})});
+ subtitle(s,t,C.white)}
+
+/* ---------- 마무리: 말이 세로로 굴러 멈춘다 (vertical-word-roll-blur-cycle) ---------- */
+const WORDS=['코드로','기록으로','이유로'],ROLL=[1.5,2.7],ROLLED=.62;
+const rolled=t=>ROLL.reduce((n,a)=>n+(t<=a?0:t>=a+ROLLED?1:settle((t-a)/ROLLED)),0);
+function drawOutro(s,t){ctx.fillStyle=C.deep;ctx.fillRect(0,0,W,H);const at=rolled(t),speed=Math.abs(rolled(t+F)-at)*60;rise(t,.1,()=>text('질문을 받으면',100,170,44,C.pale,{w:600}));
+ ctx.save();ctx.beginPath();ctx.rect(80,240,900,320);ctx.clip();WORDS.forEach((w,i)=>{const d=i-at;if(Math.abs(d)<1)blurY(w,100,400+d*170,120,Math.abs(d)<.4?C.white:C.pale,1-Math.abs(d),Math.min(12,speed+7*Math.abs(d)))});ctx.restore();
+ const wide=WORDS.map(w=>width(w,120,{w:700})),k=Math.min(1,Math.floor(at)),gap=100+lerp(wide[k],wide[k+1],clamp(at-k))+44;rise(t,.2,()=>text('답합니다',gap,400,120,C.white,{w:700}));
+ [['시연 재생기','명령을 한 단계씩 재생'],['가이드 영상','수행 과정 2분 39초'],['GitHub 저장소','스크립트와 증빙']].forEach(([a,b],i)=>rise(t,3+i*.2,()=>{box(100+i*584,660,552,172,20,null,C.pale,2);text(a,136+i*584,728,42,C.white,{w:700});text(b,136+i*584,786,32,C.pale)}));
+ fade(P(t,1),()=>text('나레이션은 AI 음성입니다',1820,900,28,C.pale,{a:'right'}));subtitle(s,t,C.white)}
+
+/* ---------- 항목 1. 구현 결과 확인 (1-1 ~ 1-4) ---------- */
+const chain=(t,steps,y,h=112)=>{const w=(1720-(steps.length-1)*70)/steps.length;steps.forEach(([a,b,at],i)=>{const x=100+i*(w+70);rise(t,at,()=>{card(x,y,w,h,18,C.white,C.main,2);label(a,x+w/2,y+h*.34,30,w-30,C.ink,{w:700,a:'center'});label(b,x+w/2,y+h*.72,26,w-30,C.mute,{mono:1,a:'center'})});if(i)fade(P(t,at),()=>arrow(x-62,y+h/2,x-10,y+h/2,C.main,4))})};
+
+BODY['1-1']=(t,b)=>{const[p,r,ep,er]=DATA.sshd,rows=(x,list,at)=>list.forEach((s,i)=>rise(t,at+i*.5,()=>text(s,x+36,318+i*62,40,C.main,{mono:1,w:600})));
+ rise(t,b[0]-.2,()=>{panel(100,200,840,240,'/etc/ssh/sshd_config');panel(980,200,840,240,'적용된 설정 (sshd -T)')});rows(100,[p,r],b[0]+.3);rows(980,[ep,er],b[0]+1.4);
+ chain(t,[['설정 파일 백업','cp -a',b[1]],['문법 검사','sshd -t',b[1]+.7],['재시작','systemctl restart',b[1]+1.4]],490);
+ rise(t,b[2],()=>{term(100,680,840,DATA.ssh.slice(0,2));mark(880,680,30,P(t,b[2]+.6,.6))});rise(t,b[2]+1.6,()=>{term(980,680,840,DATA.ssh.slice(2).map((s,i)=>({s,c:i?'#ff9aa0':undefined})));mark(1760,680,30,P(t,b[2]+2.2,.6),false)});
+ fade(P(t,b[2]+.3),()=>{source('일반 계정',100,850,{mono:0});source('root',980,850,{mono:0})})};
+HITS['1-1']=[[0,.3,'blip',2],[0,.8,'blip',3],[1,0,'pop',0],[1,.7,'pop',1],[1,1.4,'pop',2],[2,.6,'ok'],[2,2.2,'error']];
+
+BODY['1-2']=(t,b)=>{const rows=DATA.ufw;rise(t,b[0]-.2,()=>{panel(100,200,1060,330,'sudo ufw status verbose');[rows[0],rows[1]].forEach((s,i)=>label(s,136,304+i*54,i?26:30,990,i?C.ink:C.main,{mono:1,w:i?500:600}))});
+ rows.slice(2).forEach((s,i)=>rise(t,b[1]+i*.6,()=>{box(124,382+i*66,1012,56,10,C.tint);label(s,148,411+i*66,28,960,C.main,{mono:1,w:600})}));
+ // 바깥에서 오는 연결은 막고 두 포트만 지나간다
+ rise(t,b[0],()=>{panel(1210,200,610,330,'들어오는 연결');box(1500,266,26,232,8,C.deep)});
+ [['22',0],['20022',1],['15034',1],['그 밖',0]].forEach(([s,ok],i)=>{const at=ok?b[1]+(i-1)*.6:b[0]+.7+i*.12,p=seg(t,at,at+.6),y=294+i*58;if(p<=0)return;if(ok)box(1498,y-24,30,48,4,C.white);line(1390,y,lerp(1390,ok?1660:1488,p),y,ok?C.main:C.red,5);text(s,1370,y+1,30,ok?C.main:C.red,{mono:1,w:600,a:'right'});if(p>=1)ok?check(1690,y,12,P(t,at+.6),C.main):cross(1470,y,10,P(t,at+.6),C.red)});
+ rise(t,b[2]-.1,()=>text('01-ssh-firewall.sh가 정한 순서',100,588,30,C.mute,{w:600}));
+ chain(t,[['20022로 재시작','restart_sshd',b[2]+.2],['LISTEN 확인','sshd_listening_…',b[2]+.9],['두 포트 허용','ufw allow',b[2]+1.6],['22번 규칙 삭제','ufw delete',b[2]+2.3]],622);
+ rise(t,b[3],()=>{box(100,776,1720,116,18,C.redT,C.red,2);bang(160,834,24,C.red);label('22번을 먼저 지우면: 새 포트는 아직 닫혀 있고 옛 포트는 막혀, 원격으로 접속할 길이 없습니다.',206,835,34,1580,C.red,{w:600})})};
+HITS['1-2']=[[0,.2,'thud',1],[1,.6,'ok'],[1,1.2,'ok'],[2,.2,'pop',0],[2,.9,'pop',1],[2,1.6,'pop',2],[2,2.3,'pop',3],[3,.1,'warn']];
+
+/* 이름표가 그룹 안으로 날아가 내려앉는다 (element-body-moves) */
+BODY['1-3']=(t,b)=>{rise(t,b[0]-.2,()=>{box(100,210,900,470,28,C.white,C.main,3);text('agent-common',136,256,34,C.main,{mono:1,w:600})});
+ rise(t,b[1]-.2,()=>{box(136,300,560,340,24,C.tint,C.main,3);text('agent-core',172,346,34,C.main,{mono:1,w:600})});
+ [['admin',416,430,0],['dev',416,556,1],['test',850,496,2]].forEach(([id,x,y,i])=>{const at=b[0]+.2+i*.35,p=seg(t,at,at+.7);if(t<at)return;const lift=Math.sin(p*Math.PI);fade(clamp(p*4),()=>{ctx.save();ctx.translate(lerp(1240+i*60,x,p),lerp(300,y,p)-lift*90);ctx.rotate(lift*.07);ctx.scale(1+lift*.12,1+lift*.12);person(id,0,0);ctx.restore()})});
+ rise(t,b[0]+1.4,()=>{panel(1030,210,790,214,'getent group');label(DATA.groups[0],1056,316,24,750,C.ink,{mono:1})});rise(t,b[1]+.4,()=>label(DATA.groups[1],1056,372,24,750,C.main,{mono:1,w:600}));
+ rise(t,b[1]+1,()=>{panel(1040,460,780,220,'폴더를 쓸 수 있는 그룹');[['upload_files','agent-common'],['api_keys, 로그','agent-core']].forEach(([a,g],i)=>{label(a,1072,566+i*60,28,330,C.ink,{mono:1,w:600});arrow(1390,566+i*60,1450,566+i*60,C.main,4);label(g,1476,566+i*60,28,320,C.main,{mono:1,w:600})})});
+ rise(t,b[2]-.1,()=>term(100,716,1720,[{s:'공유 폴더에 파일 만들기: '+DATA.perm[0],at:b[2]+.2},{s:DATA.perm[1],at:b[2]+1.4,c:'#ff9aa0'},{s:DATA.perm[2],at:b[2]+2.2,c:'#ff9aa0'}],t,{size:28}))};
+HITS['1-3']=[[0,.85,'thud',0],[0,1.2,'thud',1],[0,1.55,'thud',2],[1,0,'move'],[1,.4,'blip',3],[2,.2,'ok'],[2,1.4,'error'],[2,2.2,'error']];
+
+BODY['1-4']=(t,b)=>{const n=DATA.boot.length,step=(b[1]-b[0])/5;rise(t,b[0]-.2,()=>term(100,200,920,[...DATA.boot.map((c,i)=>({s:c,at:b[0]+i*step*.9,c:MINT,w:600})),{s:DATA.ready,at:b[1]+.4,c:C.white,w:600}],t,{size:28}));
+ ['계정','환경 변수','키 파일','포트','로그 권한'].forEach((s,i)=>{const at=b[0]+i*step*.9,x=100+i*187;rise(t,at,()=>{card(x,546,172,96,16,C.tint,C.main,2);label((i+1)+'. '+s,x+86,594,26,164,C.main,{w:700,a:'center'})})});
+ rise(t,b[1]+.4,()=>{box(100,680,920,110,20,C.main);text('Agent READY',560,736,52,C.white,{mono:1,w:600,a:'center'})});
+ rise(t,b[2]-.1,()=>{panel(1060,200,760,440,'api_keys 폴더');[['t_secret.key','미션 문서에 적힌 이름',0],['secret.key','앱이 실제로 찾는 이름',1]].forEach(([f,d,ok],i)=>rise(t,b[2]+.2+i*.8,()=>{box(1092,276+i*120,696,104,16,ok?C.tint:C.white,ok?C.main:C.line,ok?3:2);label(f,1120,310+i*120,34,480,ok?C.main:C.mute,{mono:1,w:600});label(d,1120,352+i*120,26,480,C.mute);if(ok)mark(1740,328+i*120,28,P(t,b[2]+1.6,.6))}));
+  rise(t,b[2]+1.6,()=>label(DATA.verified,1092,566,24,696,C.ink,{mono:1}))});
+ rise(t,b[3]+.6,()=>{panel(1060,680,760,210,'ss -tulnp | grep 15034');label('0.0.0.0:15034   LISTEN',1092,790,36,620,C.main,{mono:1,w:600});label('users: '+DATA.listen.match(/"([^"]+)"/)[1],1092,846,26,620,C.mute,{mono:1})})};
+HITS['1-4']=[...[0,1,2,3,4].map(i=>[0,i*.8,'blip',i]),[1,.4,'shimmer'],[2,.2,'pop',0],[2,1.6,'ok'],[3,.6,'chime',3]];
+
+/* ---------- 1-5 ~ 1-8 ---------- */
+BODY['1-5']=(t,b)=>{const nodes=[['프로세스 확인','pgrep -f',b[0]+.1],['포트 확인','ss -tlnH',b[0]+1.6]];nodes.forEach(([a,c,at],i)=>{const x=100+i*560;rise(t,at,()=>{card(x,220,400,150,20,C.white,C.main,3);label(a,x+200,272,38,370,C.ink,{w:700,a:'center'});label(c,x+200,326,28,370,C.mute,{mono:1,a:'center'})});
+  fade(P(t,at+.5),()=>{arrow(x+410,295,x+546,295,C.main,5);text('OK',x+478,264,28,C.main,{w:700,a:'center'})});
+  fade(P(t,b[1]+i*.3),()=>{line(x+200,380,x+200,436,C.red,5);arrow(x+200,436,x+200,474,C.red,5);text('실패',x+222,424,28,C.red,{w:700})})});
+ rise(t,b[0]+2.2,()=>{card(1220,220,600,150,20,C.tint,C.main,2);label('방화벽, 자원, 로그 기록',1520,272,36,560,C.main,{w:700,a:'center'});label('정상이면 이어서 진행',1520,326,28,560,C.main,{a:'center'})});
+ rise(t,b[1]+.4,()=>{box(100,484,960,84,18,C.red);text('exit 1',580,527,46,C.white,{mono:1,w:600,a:'center'})});
+ rise(t,b[1]+1.1,()=>{text('앱을 껐을 때',100,614,30,C.ink,{w:700});term(100,640,840,[{s:DATA.fail[0],c:'#ff9aa0'},{s:DATA.fail[1],c:C.white,w:600}],t)});
+ rise(t,b[1]+1.8,()=>{text('포트가 닫혔을 때',980,614,30,C.ink,{w:700});note('box',1820,614);term(980,640,840,[{s:DATA.closed[0],c:'#ff9aa0'},{s:DATA.closed[1],c:C.white,w:600}],t)});
+ rise(t,b[2],()=>{pill('monitor.error.log',260,828,26,'warn',{mono:1,width:320});term(440,784,1380,[{s:DATA.closed[2],c:'#ffd38a'}],t);});
+ rise(t,b[2]+1,()=>{pill('monitor.log',1520,527,28,'plain',{mono:1,width:250});text('줄을 쓰지 않음',1660,527,28,C.mute,{w:600})})};
+HITS['1-5']=[[0,.1,'pop',0],[0,1.6,'pop',1],[0,2.2,'ok'],[1,.4,'error'],[1,1.1,'thud',0],[1,1.8,'thud',1],[2,.1,'blip',4]];
+
+/* 한 줄을 다섯 조각으로 나눠 보고, 아래에서 줄이 올라와 쌓인다 (list-stack-press) */
+BODY['1-6']=(t,b)=>{const parts=DATA.log[0].split(/ (?=PID|CPU|MEM|DISK)/),names=['시각','PID','CPU','메모리','디스크'],size=36,gap=width('0',size,{mono:1,w:600}),whole=parts.reduce((n,s)=>n+width(s,size,{mono:1,w:600})+gap,-gap);
+ rise(t,b[0],()=>{card(100,230,1720,120,20,DARK);text('monitor.log',136,196,28,C.mute,{mono:1})});
+ parts.reduce((x,s,i)=>{const w=width(s,size,{mono:1,w:600}),at=b[1]+.2+i*.62,p=P(t,at);fade(P(t,b[0]+.3),()=>{if(p>0)fade(p,()=>box(x-8,256,w+16,68,10,'#1f4a3a'));text(s,x,291,size,C.white,{mono:1,w:600})});
+  rise(t,at,()=>{line(x+w/2,350,x+w/2,392,C.main,4);pill(names[i],x+w/2,420,30)});return x+w+gap},(W-whole)/2);
+ const rows=DATA.log;rise(t,b[2]-.2,()=>{text("printf '%s\\n' \"$line\" >> \"$LOG_FILE\"",100,512,30,C.main,{mono:1,w:600});text('위는 직접 실행, 아래 세 줄은 cron이 남긴 기록',1820,512,28,C.mute,{a:'right'})});
+ rows.forEach((s,i)=>{const at=b[2]+.1+i*.45,p=seg(t,at,at+.4,fall);if(p<=0)return;const press=pulse(t,at+.4,at+.46,at+.7)*6;fade(p*2,()=>{const y=lerp(960,556+i*74,p)+press;card(100,y,1720,62,12,C.white,i>1?C.main:C.line,2);label(s,130,y+32,30,1500,C.ink,{mono:1});text((i+1)+'번째 줄',1790,y+32,26,C.mute,{a:'right'})})})};
+HITS['1-6']=[[0,.1,'thud',1],...[0,1,2,3,4].map(i=>[1,.2+i*.62,'blip',i]),...[0,1,2,3,4].map(i=>[2,.5+i*.45,'thud',i])];
+
+BODY['1-7']=(t,b)=>{rise(t,b[0]-.2,()=>{panel(100,200,1720,320,'crontab -l -u agent-admin')});
+ ['분','시','일','월','요일'].forEach((s,i)=>rise(t,b[0]+.2+i*.14,()=>{box(136+i*106,280,92,110,14,C.tint,C.main,2);text('*',182+i*106,336,56,C.main,{mono:1,w:600,a:'center'});text(s,182+i*106,422,28,C.mute,{a:'center'})}));
+ rise(t,b[0]+1,()=>{label('매분 0초에 실행',700,318,38,500,C.ink,{w:700});label('다섯 칸이 모두 *',700,368,28,500,C.mute)});
+ rise(t,b[1],()=>{box(1010,280,370,110,14,C.main);label('1. 환경 변수 읽기',1195,318,30,350,C.white,{w:700,a:'center'});label('. agent-env.sh',1195,362,26,350,C.white,{mono:1,a:'center'})});
+ rise(t,b[1]+1,()=>{arrow(1386,335,1424,335,C.main,5);box(1430,280,360,110,14,C.white,C.main,3);label('2. 점검 실행',1610,318,30,340,C.main,{w:700,a:'center'});label('bin/monitor.sh',1610,362,26,340,C.main,{mono:1,a:'center'})});
+ rise(t,b[1]+.4,()=>label(cut(DATA.cron,24,1640),136,480,24,1650,C.ink,{mono:1}));
+ // syslog에 남은 실행 시각을 시간축에 찍는다
+ rise(t,b[1]+1.8,()=>{panel(100,556,820,340,'syslog에 남은 실행 시각');line(160,740,860,740,C.line,6)});DATA.ticks.forEach((s,i)=>rise(t,b[1]+2+i*.2,()=>{ctx.beginPath();ctx.arc(190+i*160,740,14,0,7);ctx.fillStyle=C.main;ctx.fill();text(s,190+i*160,690,26,C.ink,{mono:1,w:600,a:'center'})}));fade(P(t,b[1]+2.6),()=>text('1분 간격',510,812,30,C.main,{w:700,a:'center'}));
+ rise(t,b[2]-.1,()=>{panel(960,556,860,340,'wc -l monitor.log');text('4',1140,734,150,C.mute,{w:700,a:'center'});text('줄',1220,772,36,C.mute);const p=seg(t,b[2]+.5,b[2]+2);line(1290,734,1290+190*p,734,C.main,6);text('65초',1385,690,34,C.main,{w:700,a:'center'})});rise(t,b[2]+2,()=>{text('5',1590,734,150,C.main,{w:700,a:'center'});text('줄',1670,772,36,C.main)})};
+HITS['1-7']=[...[0,1,2,3,4].map(i=>[0,.2+i*.14,'blip',i]),[1,0,'pop',1],[1,1,'pop',3],[2,.6,'clock',0],[2,1.1,'clock',1],[2,1.6,'clock',0],[2,2,'chime',4]];
+
+BODY['1-8']=(t,b)=>{rise(t,b[0]-.1,()=>{panel(100,200,820,250,'monitor.log 크기');const p=seg(t,b[0]+.4,b[0]+2.2),full=t>=b[1];box(136,300,748,56,28,C.bg,C.line);box(136,300,748*p*(t<b[1]+.7?1:1-seg(t,b[1]+.7,b[1]+1.1)),56,28,full?C.warn:C.main);text('0',136,398,28,C.mute);text('10MB',884,398,28,C.warn,{w:700,a:'right'});if(p>=1)text(t<b[1]+1.1?'10,485,760 바이트':'새 파일',510,398,30,C.ink,{w:600,a:'center'})});
+ rise(t,b[0]+.5,()=>{term(960,200,860,[{s:DATA.code.size,hot:b[0]+.8},{s:DATA.code.move,hot:b[1]+.3},{s:'  '+DATA.code.keep,hot:b[2]+.2}],t,{size:24});source('scripts/monitor.sh',960,384)});note('box',1820,424);
+ // 보관본 열 칸: 새로 옮긴 파일이 앞에 끼고 가장 오래된 파일이 빠진다
+ rise(t,b[1]-.3,()=>text('보관한 파일',100,502,30,C.ink,{w:700}));
+ const shift=seg(t,b[1]+1,b[1]+1.6),gone=seg(t,b[2]+1,b[2]+1.6,fall);
+ const slot=(k)=>({x:100+(k%5)*350,y:532+Math.floor(k/5)*122});
+ DATA.kept.forEach((name,k)=>{const a=slot(Math.max(0,k-1)),z=slot(k),isNew=k===0,x=isNew?z.x:lerp(a.x,z.x,shift),y=isNew?z.y:lerp(a.y,z.y,shift),old=k===DATA.kept.length-1;const alpha=(isNew?P(t,b[1]+1.4):P(t,b[1]-.2+k*.04))*(old?1-gone:1);
+  fade(alpha,()=>{ctx.save();ctx.translate(0,old?gone*70:0);const red=old&&t>b[2]+.5;card(x,y,320,100,14,isNew?C.warnT:red?C.redT:C.white,isNew?C.warn:red?C.red:C.line,2);const d=name.slice(8,16);text(d.slice(0,4)+'-'+d.slice(4,6)+'-'+d.slice(6),x+160,y+36,30,isNew?C.warn:red?C.red:C.ink,{mono:1,w:600,a:'center'});text(isNew?'방금 옮긴 파일':red?'가장 오래된 파일':'보관본',x+160,y+74,24,isNew?C.warn:red?C.red:C.mute,{a:'center'});ctx.restore()})});
+ rise(t,b[2]+1.9,()=>{box(100,800,1720,96,18,C.main);text('현재 파일 1개 + 보관본 9개 = 최대 10개, 약 100MB',960,849,40,C.white,{w:700,a:'center'})})};
+HITS['1-8']=[[0,.4,'riser'],[0,2.2,'warn'],[1,.7,'move'],[1,1.4,'thud',2],[2,1,'drop'],[2,1.9,'chime',4]];
+
+/* ---------- 항목 2. 구현 방식 설명 ---------- */
+/* 명령이 유리 알약 안에 한 글자씩 적힌다 (glass-pill-dictation-typing) */
+function dictate(t,at,s,y,w=1720){const p=P(t,at,.5);if(p<=0)return;const cw=lerp(120,w,p),x=W/2-cw/2;ctx.save();ctx.shadowColor='rgba(6,45,33,.2)';ctx.shadowBlur=34;ctx.shadowOffsetY=12;box(x,y,cw,96,48,'rgba(255,255,255,.95)');ctx.restore();box(x,y,cw,96,48,null,C.main,2);
+ const n=Math.floor(clamp((t-at-.4)/1.3)*s.length);ctx.save();ctx.beginPath();ctx.rect(x,y,cw,96);ctx.clip();const shown=s.slice(0,n);label(shown,x+48,y+50,36,w-120,C.ink,{mono:1,w:600});if(n<s.length||Math.floor(t*2.5)%2===0)box(x+54+width(shown,36,{mono:1,w:600}),y+26,4,46,2,C.main);ctx.restore()}
+BODY['2-1']=(t,b)=>{if(t<b[2])dictate(t,b[0]-.1,'pgrep -f "agent_app\\.py|agent-app-linux"',210);else dictate(t,b[2],"ss -tlnH | awk '$4 ~ \":15034$\"'",210);
+ during(t,b[0]+1.6,b[2],()=>{panel(100,350,1720,430,'명령줄에 앱 이름이 들어 있는 프로세스');note('demo',1786,392);
+  [['bash -c "…agent-app-linux…"','스크립트 자신과 부모 셸은 뺀다',0,b[1]+.2],['vim agent_app.py','편집기: 이름은 맞지만 포트를 열지 않았다',0,b[1]+1],['agent-app-linux-arm64','15034 포트를 LISTEN 하는 PID',1,b[1]+1.8]].forEach(([c,d,ok,at],i)=>{const y=436+i*108,done=t>=at;box(136,y,1648,92,14,done?(ok?C.tint:C.white):C.bg,done&&ok?C.main:C.line,done&&ok?3:2);fade(done&&!ok?.55:1,()=>text(c,168,y+47,32,C.ink,{mono:1,w:600}));rise(t,at,()=>{text(d,780,y+47,30,ok?C.main:C.mute,{w:600});mark(1730,y+46,26,P(t,at+.1,.6),!!ok)},0)})});
+ rise(t,b[2]+1.7,()=>{panel(100,350,1720,270,'LISTEN 목록 (실제 기록)');const cols=DATA.listen.split(' ').slice(1,7),names=['상태','대기','최대','내 주소:포트','상대 주소','프로세스'],xs=[136,310,440,580,960,1240];cols.forEach((s,i)=>{if(i===3)box(xs[i]-16,430,350,140,12,C.tint,C.main,3);text(names[i],xs[i],464,26,C.mute);text(cut(s,30,540),xs[i],528,30,i===3?C.main:C.ink,{mono:1,w:i===3?600:500})})});
+ rise(t,b[2]+2.6,()=>label('네 번째 칸이 :15034로 끝나는지만 본다. 15034가 다른 칸에 있어도 걸리지 않는다.',100,662,32,1720,C.main,{w:600}));
+ [['ss','먼저 사용'],['netstat','ss가 없을 때'],['/dev/tcp','둘 다 없을 때 직접 연결']].forEach(([a,d],i)=>rise(t,b[3]+i*.6,()=>{const x=100+i*590;card(x,730,540,150,18,i?C.white:C.tint,C.main,2);text(a,x+270,784,42,C.main,{mono:1,w:600,a:'center'});text(d,x+270,840,28,C.mute,{a:'center'});if(i)arrow(x-44,805,x-6,805,C.main,4)}))};
+HITS['2-1']=[...Array.from({length:14},(_,i)=>[0,.3+i*.09,'key',i]),[1,.2,'error'],[1,1,'error'],[1,1.8,'ok'],...Array.from({length:14},(_,i)=>[2,.4+i*.09,'key',i]),[2,1.7,'pop',2],[3,0,'blip',1],[3,.6,'blip',2],[3,1.2,'blip',3]];
+
+BODY['2-2']=(t,b)=>{const cols=[{n:'CPU',src:'/proc/stat',at:b[0],how:['1초 간격 두 번 읽기','일한 시간 ÷ 전체 시간'],v:DATA.run.cpu},{n:'메모리',src:'/proc/meminfo',at:b[1],how:['전체 - MemAvailable','÷ 전체'],v:DATA.run.mem},{n:'디스크',src:'df -P /',at:b[1]+1.9,how:['Used% 칸에서','% 기호 떼기'],v:DATA.run.disk}];
+ const up=seg(t,b[3]-.3,b[3]+.2);
+ cols.forEach((c,i)=>rise(t,c.at-.1,()=>{const x=100+i*587;card(x,200,546,400,22,C.white,C.line);text(c.n,x+32,248,36,C.ink,{w:700});label(c.src,x+514,248,30,340,C.main,{mono:1,w:600,a:'right'});c.how.forEach((h,k)=>rise(t,c.at+.5+k*.35,()=>label(h,x+32,322+k*50,32,480,C.mute,{w:600})));rise(t,c.at+1.2,()=>{box(x+32,420,482,144,18,C.tint);text(c.v+'%',x+273,494,84,C.main,{w:700,a:'center'})})}));
+ during(t,b[2],b[3],()=>{box(100,640,1720,250,22,C.white,C.main,2);label('버전이나 언어 설정이 달라도 모양이 같은 출력',960,700,38,1640,C.ink,{w:700,a:'center'});['/proc/stat','/proc/meminfo','df -P'].forEach((s,i)=>pill(s,520+i*440,800,34,'ok',{mono:1,width:360}))});
+ rise(t,b[3],()=>{term(100,640,1720,[{s:DATA.log[1],w:600}],t,{size:34});arrow(960,742,960,784,C.main,5);[['CPU 평균',DATA.stats.avg],['CPU 최대',DATA.stats.max],['분석한 줄',DATA.stats.n]].forEach(([k,v],i)=>rise(t,b[3]+.7+i*.35,()=>{const x=100+i*587;box(x,800,546,92,18,C.main);text(k,x+30,847,30,C.pale,{w:600});text(v,x+516,847,42,C.white,{w:700,a:'right'})}))})};
+HITS['2-2']=[[0,.3,'clock',0],[0,1.3,'clock',1],[0,1.5,'pop',1],[1,1.2,'pop',2],[1,3.1,'pop',3],[2,.1,'blip',2],[3,.1,'thud',1],[3,.7,'chime',1],[3,1.05,'chime',2],[3,1.4,'chime',3]];
+
+BODY['2-3']=(t,b)=>{rise(t,b[0]-.2,()=>term(100,196,1720,[{s:DATA.script,w:600}],t,{size:34}));
+ const cols=[{d:'7',m:'rwx',who:'소유자',id:'agent-dev',p:'dev',at:b[1]+.1,say:'읽기, 쓰기, 실행',tone:'ok'},{d:'5',m:'r-x',who:'그룹 agent-core',id:'agent-admin',p:'admin',at:b[1]+1.5,say:'읽기, 실행',tone:'ok'},{d:'0',m:'---',who:'그 밖',id:'agent-test',p:'test',at:b[2]+.1,say:'권한 없음',tone:'bad'}];
+ cols.forEach((c,i)=>{const x=100+i*587;rise(t,b[0]+.4+i*.35,()=>{card(x,320,546,420,24,C.white,C.line);text(c.who,x+36,370,32,C.mute,{w:600});text(c.d,x+110,478,150,C.main,{w:700,a:'center'});text(c.m,x+360,478,96,C.ink,{mono:1,w:600,a:'center'})});
+  const p=seg(t,c.at,c.at+.6);if(p>0)fade(clamp(p*3),()=>{ctx.save();ctx.translate(x+273,lerp(500,612,p)-Math.sin(p*Math.PI)*60);person(c.p,0,0,250,c.tone==='bad'?'bad':'plain');ctx.restore()});rise(t,c.at+.6,()=>label(c.say,x+273,694,34,500,c.tone==='bad'?C.red:C.main,{w:700,a:'center'}))});
+ rise(t,b[3],()=>{box(100,776,1720,116,20,C.main);text('cron',160,835,44,C.white,{mono:1,w:600});arrow(290,834,360,834,C.pale,5);text('agent-admin의 crontab',390,835,36,C.white,{w:600});arrow(800,834,870,834,C.pale,5);text('그룹 권한 r-x로 monitor.sh 실행',900,835,36,C.white,{w:600})})};
+HITS['2-3']=[[0,.4,'pop',0],[0,.75,'pop',1],[0,1.1,'pop',2],[1,.6,'thud',0],[1,2,'thud',1],[2,.6,'thud',2],[2,.7,'error'],[3,.1,'dock',2]];
+
+/* 카메라가 코드 위를 낮게 스쳐 지나가며 한 줄씩 멈춘다 (graze-face-tour) */
+const ROT=DATA.rotate,ROT_H=ROT.length*54+80,rotY=i=>68+i*54,rotAt=s=>ROT.findIndex(l=>l.includes(s));
+const STOP=[['size="$(file','크기를 잰다'],['mv -f','이름을 바꿔 옮긴다'],['ls -1t','최신순으로 정렬해 10번째부터'],['rm -f','지운다']].map(([s,d])=>({i:rotAt(s),d}));
+function codePlane(cam,hot){ctx.save();ctx.beginPath();ctx.roundRect(100,196,1720,700,24);ctx.clip();ctx.fillStyle=C.deep;ctx.fillRect(100,196,1720,700);view(cam,()=>{box(0,0,1760,ROT_H,24,DARK,'#2b5c49',3);if(hot>=0)box(20,rotY(hot)-27,1720,54,8,'#1f4a3a');ROT.forEach((l,i)=>text(l,40,rotY(i),29,i===hot?C.white:CODE,{mono:1,w:i===hot?600:500}))});ctx.restore()}
+BODY['2-4']=(t,b)=>{const flat={px:880,py:ROT_H/2,sx:960,sy:560,rx:26,ry:0,rz:-3,s:.98,d:2200};
+ if(t<b[1])codePlane({...flat,rz:lerp(-9,-3,seg(t,b[0]-.4,b[1])),s:lerp(.86,.98,seg(t,b[0]-.4,b[1]))},-1);
+ during(t,b[1],b[2],()=>{note('idea',1820,190);[['logrotate','보통 하루 한 번',1],['monitor.sh','매분, 기록 직전',0]].forEach(([n,d,daily],k)=>{const y=216+k*346;panel(100,y,1720,310,null,{edge:daily?C.line:C.main,lw:daily?2:3});text(n,140,y+56,42,daily?C.ink:C.main,{mono:1,w:600});text(d,1780,y+56,34,C.mute,{w:600,a:'right'});line(150,y+190,1770,y+190,C.line,6);const p=seg(t,b[1]+.4,b[1]+3.6,x=>x);const n2=daily?2:49;for(let i=0;i<n2;i++){const q=i/(n2-1);if(q<=p){const x=150+q*1620;line(x,y+(daily?140:165),x,y+(daily?240:215),C.main,daily?9:5)}}label(daily?'그 사이에 10MB를 넘어도 다음 실행까지 기다린다':'10MB가 되면 다음 기록 직전에 바로 옮긴다. root 권한도 필요 없다.',960,y+272,32,1640,daily?C.warn:C.main,{w:600,a:'center'})})});
+ if(t>=b[2]&&t<b[3]){const each=(b[3]-b[2])/STOP.length,k=Math.min(STOP.length-1,Math.floor((t-b[2])/each)),from=STOP[Math.max(0,k-1)],to=STOP[k],p=k?seg(t,b[2]+k*each,b[2]+k*each+.55):1;codePlane({px:lerp(640,700,seg(t,b[2],b[3])),py:lerp(rotY(from.i),rotY(to.i),p),sx:900,sy:560,rx:40,ry:-8,rz:-5,s:1.35,d:1900},p>.6?to.i:from.i);
+  ctx.save();ctx.beginPath();ctx.roundRect(100,196,1720,700,24);ctx.clip();box(100,796,1720,100,0,C.main);ctx.restore();text((k+1)+'. '+to.d,960,847,40,C.white,{w:700,a:'center'})}
+ rise(t,b[3],()=>{[['수동 실행','잠금을 얻고 회전, 기록',b[3]+.2,'ok'],['cron 실행','최대 5초 대기, 넘기면 exit 1',b[3]+1.1,'warn']].forEach(([n,d,at,tone],i)=>rise(t,at,()=>{const y=230+i*190;panel(100,y,900,150);text(n,140,y+76,38,C.ink,{w:700});label(d,960,y+76,32,560,tone==='ok'?C.main:C.warn,{w:600,a:'right'});arrow(1010,y+76,1130,lerp(y+76,400,.7),C.main,5)}));
+  card(1150,300,670,200,24,C.main);text('.monitor.lock',1485,370,46,C.white,{mono:1,w:600,a:'center'});text('한 번에 하나만 통과',1485,438,34,C.pale,{w:600,a:'center'});
+  term(100,650,1720,[{s:DATA.lock[0]},{s:DATA.lock[1],w:600,c:MINT},{s:DATA.lock[2]}],t,{size:32})})};
+HITS['2-4']=[[0,0,'whoosh',0],[1,.4,'pop',0],[1,2,'clock',0],[1,2.5,'clock',1],[1,3,'clock',0],[2,0,'move'],[2,.4,'blip',0],[2,1.6,'blip',1],[2,2.9,'blip',2],[2,4.2,'blip',3],[3,.2,'ok'],[3,1.1,'pop',1],[3,1.6,'thud',1]];
+
+/* ---------- 항목 3. 원리 이해 ---------- */
+BODY['3-1']=(t,b)=>{note('idea');
+ during(t,b[0]-.2,b[2],()=>{panel(1180,260,640,560,'서버');[['22',470],['20022',650]].forEach(([p,y],i)=>{const shut=t>=b[1]+.4;const open=i?shut:!shut;box(1150,y-50,60,100,10,open?C.main:C.deep);text(p,1250,y,46,open?C.main:C.mute,{mono:1,w:600});text(open?'SSH':'닫힘',1770,y,34,open?C.main:C.mute,{w:600,a:'right'})});
+  for(let i=0;i<6;i++){const y0=310+i*88,p=((t-b[0])*.55+i*.27)%1,q=clamp(t-b[0]-.1*i);if(t<b[0])break;const stop=t>=b[1]+.4&&i!==4;const ty=!stop&&t>=b[1]+.4?650:470;fade(q,()=>{pill('봇',170,y0,30,'bad',{width:110});ctx.save();ctx.globalAlpha*=Math.sin(Math.PI*p);const x=lerp(240,1130,p),y=lerp(y0,ty,p);ctx.beginPath();ctx.arc(x,y,12,0,7);ctx.fillStyle=C.red;ctx.fill();ctx.restore()})}
+  if(t<b[1])rise(t,b[0]+1,()=>label('인터넷 전체를 돌며 22번에 비밀번호를 대입',100,874,34,1000,C.red,{w:600}));
+  else rise(t,b[1]+.8,()=>label('22번만 노리는 시도는 걸러지고, 포트 스캔으로 찾아온 봇은 남는다',100,874,34,1500,C.warn,{w:600}))});
+ // 공격자가 넘어야 할 단계를 나란히 센다
+ rise(t,b[2],()=>{panel(100,260,840,630,'root 접속을 허용하면',{edge:C.red});[['계정 이름','root (이미 알려짐)',0],['비밀번호','뚫어야 함',1]].forEach(([a,d,need],i)=>rise(t,b[2]+.4+i*.7,()=>{box(136,340+i*130,768,108,16,need?C.redT:C.bg,need?C.red:C.line,2);text(a,170,394+i*130,36,C.ink,{w:700});text(d,870,394+i*130,30,need?C.red:C.mute,{w:600,a:'right'})}));rise(t,b[2]+2,()=>{box(136,760,768,96,16,C.red);text('서버 전체 장악',520,809,42,C.white,{w:700,a:'center'})})});
+ rise(t,b[3]-.1,()=>{panel(980,260,840,630,'root 접속을 막으면',{edge:C.main,lw:3});['일반 계정 이름 알아내기','그 계정의 비밀번호','sudo 권한'].forEach((a,i)=>rise(t,b[3]+.3+i*.6,()=>{box(1016,340+i*130,768,108,16,C.tint,C.main,2);text((i+1)+'. '+a,1050,394+i*130,36,C.main,{w:700})}));rise(t,b[3]+2.2,()=>{box(1016,760,768,96,16,C.main);text('sudo 사용 기록도 남는다',1400,809,40,C.white,{w:700,a:'center'})})})};
+HITS['3-1']=[[0,.2,'pop',0],[0,.8,'pop',1],[0,1.4,'pop',2],[1,.4,'thud',1],[2,.4,'blip',1],[2,1.1,'error'],[2,2,'drop'],[3,.3,'blip',2],[3,.9,'blip',3],[3,1.5,'blip',4],[3,2.2,'ok']];
+
+/* 가운데 계정에서 닿을 수 있는 자원으로 선이 뻗는다 (integration-hub-map) */
+BODY['3-2']=(t,b)=>{const res=[['upload_files','agent-common',330,1],['api_keys','agent-core',530,0],['로그 디렉토리','agent-core',730,0]],who=[['admin',330],['dev',530],['test',730]];
+ const hacked=t>=b[2]+.2;
+ if(t<b[3]){note('idea',1820,206);who.forEach(([id,y],i)=>rise(t,b[0]-.1+i*.15,()=>person(id,270,y,290,id==='test'&&hacked?'bad':'plain')));
+  res.forEach(([n,g,y],i)=>rise(t,b[0]+.4+i*.15,()=>{const hit=hacked&&i===0,safe=hacked&&i>0;card(1160,y-72,660,144,20,hit?C.redT:safe?C.tint:C.white,hit?C.red:C.main,hacked?3:2);label(n,1200,y-20,38,420,hit?C.red:C.ink,{mono:i<2,w:700});label(g+(i?' 그룹만':' 그룹'),1200,y+32,28,420,C.mute);if(hacked)rise(t,b[2]+1.2,()=>text(hit?'피해 범위':'접근 불가',1780,y,32,hit?C.red:C.main,{w:700,a:'right'}),0)}));
+  who.forEach(([id,y],i)=>res.forEach(([n,g,ry,all],k)=>{const ok=i<2||all,at=k===0?b[0]+1+i*.2:b[1]+.3+(i*2+k)*.18;if(!ok)return;const c=curve([420,y],[760,y],[820,ry],[1150,ry]);const red=hacked&&i===2;fade(hacked&&!red?.35:1,()=>strokePath(c,seg(t,at,at+.6),red?C.red:C.main,red?7:4))}));
+  if(hacked)[530,730].forEach((y,k)=>{const c=curve([420,730],[760,730],[820,y],[1080,y]),p=seg(t,b[2]+.6,b[2]+1.2);strokePath(c,p,C.red,4,[4,14]);cross(1104,y,16,P(t,b[2]+1.2),C.red)})}
+ rise(t,b[3],()=>{panel(100,210,820,430,'getfacl /var/log/agent-app');DATA.acl.forEach((s,i)=>rise(t,b[3]+.3+i*.45,()=>{const tone=i===0?'flags':'';label(s,140,310+i*82,36,740,i<3?C.main:C.red,{mono:1,w:600})}));
+  panel(980,210,840,430,'새 파일이 생기면');[['setgid (-s-)','파일의 그룹이 agent-core로 정해진다'],['default ACL','agent-core의 권한이 그대로 붙는다'],['other::---','그 밖의 계정은 열 수 없다']].forEach(([a,d],i)=>rise(t,b[3]+.6+i*.6,()=>{label(a,1020,304+i*112,34,760,C.main,{mono:1,w:600});label(d,1020,350+i*112,30,760,C.ink)}));
+  term(100,690,1720,[{s:DATA.keyline,at:b[3]+2.2,w:600}],t,{size:34});fade(P(t,b[3]+2.4),()=>source('실제로 만든 키 파일: 소유자와 agent-core만 읽고 쓴다',100,820,{mono:0}))})};
+HITS['3-2']=[[0,1,'pop',0],[0,1.2,'pop',1],[0,1.4,'pop',2],[1,.5,'blip',1],[1,.9,'blip',2],[1,1.2,'blip',3],[2,.2,'warn'],[2,1.2,'thud',0],[3,.3,'pop',1],[3,.9,'pop',2],[3,1.5,'pop',3],[3,2.2,'ok']];
+
+BODY['3-3']=(t,b)=>{const rows=[['장애',b[0],['프로세스 종료','포트 닫힘'],'bad'],['경고',b[1],['방화벽 비활성','CPU 20%, 메모리 10%, 디스크 80% 초과'],'warn']];
+ rows.forEach(([n,at,items,tone],i)=>{const y=210+i*210,[bg,ink]=TONE[tone];rise(t,at-.1,()=>{card(100,y,1720,176,22,bg,ink,3);text(n,150,y+90,56,ink,{w:700});items.forEach((s,k)=>label(s,330,y+58+k*62,34,760,C.ink,{w:600}))});
+  const end=i?b[3]+.5:at+1;rise(t,end,()=>{arrow(1130,y+88,1250,y+88,ink,6);box(1280,y+34,500,108,18,ink);text(i?'경고 + 기록, exit 0':'즉시 exit 1',1530,y+90,40,C.white,{w:700,a:'center'})})});
+ during(t,b[2],b[3],()=>{panel(100,646,1720,250,'경고에서 종료했다면 남았을 로그');note('demo',1786,690);['14:01','14:02','14:03','14:04','14:05'].forEach((s,i)=>{const miss=i>1&&i<4,x=136+i*334;rise(t,b[2]+.3+i*.25,()=>{box(x,740,312,110,14,miss?C.redT:C.bg,miss?C.red:C.line,2,miss?[10,10]:undefined);text(s,x+156,776,32,miss?C.red:C.ink,{mono:1,w:600,a:'center'});text(miss?'기록 없음':'기록',x+156,822,28,miss?C.red:C.mute,{a:'center'})},0)})});
+ rise(t,b[3],()=>{term(100,646,1720,[{s:DATA.run.warning,c:'#ffd38a',at:b[3]+.2},{s:DATA.run.appended,at:b[3]+.8},{s:DATA.log[1],at:b[3]+1.3},{s:DATA.run.exit,c:C.white,w:600,at:b[3]+1.8}],t,{size:30})})};
+HITS['3-3']=[[0,0,'thud',0],[0,1,'error'],[1,0,'warn'],[2,.3,'blip',1],[2,.55,'blip',1],[2,.8,'drop'],[3,.2,'warn'],[3,.8,'pop',2],[3,1.8,'ok']];
+
+/* 같은 세 줄을 두 방식으로 쓴다. 왼쪽은 지우고 다시 쓰고, 오른쪽은 아래에 쌓인다 (typewriter-moves) */
+BODY['3-4']=(t,b)=>{const lines=DATA.log.slice(2),L=b[0]+.6,R=b[1]+.5,M=b[2]+.4;note('demo',1820,206);
+ const file=(x,name,op,edge)=>{panel(x,246,840,400,null,{edge,lw:3});text(op,x+40,302,60,edge,{mono:1,w:600});text(name,x+800,302,30,C.mute,{mono:1,a:'right'});box(x+32,350,776,264,14,DARK)};
+ const typedLine=(s,x,y,p,color=CODE)=>text(s.slice(0,Math.floor(s.length*p)),x,y,24,color,{mono:1});
+ const short=s=>s.replace(/ MEM.*/,'');
+ rise(t,b[0]-.2,()=>file(100,'monitor.log','>',C.red));rise(t,b[1]-.2,()=>file(980,'monitor.log','>>',C.main));
+ if(t>=L){const loop=t<b[1]?[L,L+1.5]:t>=M?[M,M+1.3,M+2.6]:[L,L+1.5],k=loop.filter(a=>t>=a).length-1;if(k>=0){const at=loop[k];if(k>0||t>=M)fade((1-seg(t,at,at+.25)),()=>text(short(lines[Math.max(0,k-1)]),152,392,28,'#ff9aa0',{mono:1}));text(short(lines[k]).slice(0,Math.floor(short(lines[k]).length*clamp((t-at-.25)/.6))),152,392,28,CODE,{mono:1})}}
+ lines.forEach((s,i)=>{const at=R+i*.9;if(t>=at)text(short(s).slice(0,Math.floor(short(s).length*clamp((t-at)/.6))),1032,392+i*70,28,CODE,{mono:1})});
+ rise(t,b[2]+3.3,()=>pill('남은 줄: 1',520,302,32,'bad'));rise(t,b[2]+3.5,()=>pill('남은 줄: 3',1400,302,32,'ok'));
+ rise(t,b[3],()=>{panel(100,682,1720,214,'monitor.sh의 실제 코드');label("printf '%s\\n' \"$line\" >> \"$LOG_FILE\"",140,786,38,1000,C.main,{mono:1,w:600});label('쓰기 직전에 rotate_log_if_needed가 10MB인지 확인',140,850,32,1100,C.ink);pill('쌓기 + 회전',1580,800,40,'dark')})};
+HITS['3-4']=[...[0,1,2,3,4,5].map(i=>[0,.85+i*.1,'key',i]),[0,2.1,'drop'],...[0,1,2].map(i=>[1,.5+i*.9,'thud',i]),[2,.4,'drop'],[2,1.7,'drop'],[2,3,'drop'],[2,3.3,'error'],[3,.2,'dock',3]];
+
+/* ---------- 항목 4. 응용과 장애 대응 ---------- */
+/* 가운데 monitor.sh에 바꿀 곳 네 군데가 이어진다 (integration-hub-map) */
+BODY['4-1']=(t,b)=>{note('plan',1820,206);const hub={x:700,y:430,w:520,h:200},nodes=[
+  {n:'프로세스와 로그',x:100,y:250,at:b[0],how:'환경 변수',rows:[['AGENT_APP_NAME','nginx'],['AGENT_LOG_DIR','/var/log/nginx']]},
+  {n:'포트',x:1260,y:250,at:b[1],how:'검사 추가',rows:[['AGENT_PORT','80'],['추가할 검사','443']]},
+  {n:'임계값',x:100,y:620,at:b[2],how:'상수 수정',rows:[['CPU_THRESHOLD','20 → 새 값'],['MEM_THRESHOLD','10 → 새 값']]},
+  {n:'응답 확인',x:1260,y:620,at:b[3],how:'기능 추가',rows:[['curl','HTTP 200'],['access.log','5xx 응답 수']]}];
+ nodes.forEach((d,i)=>{const left=d.x<700,ny=d.y+130,c=curve([left?hub.x:hub.x+hub.w,hub.y+(i<2?60:140)],[left?hub.x-50:hub.x+hub.w+50,hub.y+(i<2?60:140)],[left?d.x+610:d.x-50,ny],[left?d.x+560:d.x,ny]);strokePath(c,seg(t,d.at,d.at+.5),C.main,6);
+  rise(t,d.at+.3,()=>{card(d.x,d.y,560,262,22,C.white,C.main,3);text(d.n,d.x+32,d.y+48,36,C.ink,{w:700});pill(d.how,d.x+440,d.y+48,26,i%3===0&&i<1?'ok':'warn',{width:190});d.rows.forEach(([k,v],j)=>rise(t,d.at+.8+j*.5,()=>{box(d.x+24,d.y+96+j*76,512,64,12,C.bg);label(k,d.x+44,d.y+129+j*76,27,260,C.mute,{mono:1});label(v,d.x+516,d.y+129+j*76,28,250,C.main,{mono:1,w:600,a:'right'})}))})});
+ rise(t,b[0]-.3,()=>{card(hub.x,hub.y,hub.w,hub.h,26,C.main);text('monitor.sh',960,508,58,C.white,{mono:1,w:600,a:'center'});text('바꿀 곳 네 군데',960,572,34,C.pale,{w:600,a:'center'})});
+ rise(t,b[0]+2,()=>label('nginx는 master PID 기준',960,690,30,520,C.mute,{w:600,a:'center'}));rise(t,b[1]+2,()=>label('UFW 허용 포트도 함께 변경',960,740,30,520,C.mute,{w:600,a:'center'}))};
+HITS['4-1']=[0,1,2,3].flatMap(i=>[[i,0,'move'],[i,.4,'pop',i],[i,.8,'blip',i],[i,1.3,'blip',i+1]]);
+
+/* 확인할 일을 한 장씩 눌러 쌓는다 (list-stack-press) */
+BODY['4-2']=(t,b)=>{const small=seg(t,b[1]-.3,b[1]+.2);
+ rise(t,b[0]-.2,()=>{term(100,250,1720,DATA.stuck.map((s,i)=>({s,at:b[0]+i*.45,c:/FAIL/.test(s)?'#ff9aa0':/exit/.test(s)?C.white:undefined,w:/FAIL|exit/.test(s)?600:500})),t,{size:26})});note('box',1820,218);
+ const top=504;
+ during(t,b[1],b[2],()=>[['앱이 초기화 중이거나 멈춤','아직 포트를 열지 못함'],['다른 프로세스가 선점','앱은 못 열어도 monitor.sh 포트 검사는 통과한다'],['환경 변수가 잘못됨','다른 포트로 실행'],['권한이나 설정 오류','포트 열기 실패']].forEach(([a,d],i)=>rise(t,b[1]+.2+i*.7,()=>{const x=100+(i%2)*875,y=top+Math.floor(i/2)*206;card(x,y,845,180,20,C.warnT,C.warn,2);text(a,x+40,y+70,40,C.warn,{w:700});label(d,x+40,y+128,32,760,C.ink)})));
+ const steps=[['1. 포트','ss -tlnp','그 PID가 연 포트, 15034를 쓰는 다른 프로세스'],['2. 앱 로그','grep -i bind','bind 실패, Address already in use'],['3. 환경 변수','/proc/PID/environ','실행할 때의 AGENT_PORT 값'],['4. 상태','ps, top','멈춰 있는지, CPU를 쓰고 있는지']];
+ if(t>=b[2])steps.forEach(([a,c,d],i)=>{const at=b[2]+i*.75,p=seg(t,at,at+.38,fall);if(p<=0)return;const press=pulse(t,at+.38,at+.44,at+.7)*7,y=lerp(980,top+i*78,p)+press;fade(p*2,()=>{card(100,y,1720,66,14,C.white,C.main,2);text(a,136,y+34,32,C.main,{w:700});label(c,400,y+34,30,420,C.ink,{mono:1,w:600});label(d,860,y+34,30,930,C.mute)})});
+ rise(t,b[3],()=>{box(100,830,1720,78,16,C.main);label('서버 안에서 LISTEN이 안 보이면 방화벽이 아니라 앱의 문제',960,870,38,1660,C.white,{w:700,a:'center'})})};
+HITS['4-2']=[[0,.9,'ok'],[0,1.35,'error'],[1,.2,'pop',0],[1,.9,'pop',1],[1,1.6,'pop',2],[1,2.3,'pop',3],...[0,1,2,3].map(i=>[2,.38+i*.75,'thud',i]),[3,.1,'dock',4]];
+
+/* 단기와 중기가 필름처럼 옆으로 이어진다 (word-relay-filmstrip) */
+BODY['4-3']=(t,b)=>{const move=seg(t,b[2]-.25,b[2]+.45),at=(k,fn)=>{const x=(k-move)*1920;if(Math.abs(x)<1900){ctx.save();ctx.translate(x,0);fn();ctx.restore()}};
+ at(0,()=>{rise(t,b[0]-.2,()=>{text('단기',100,262,72,C.main,{w:700});text('지금 공간을 되찾고 원인을 멈춘다',270,268,36,C.mute,{w:600})});
+  chain(t,[['커진 곳 찾기','df -h, du -sh',b[0]+.4],['오래된 로그 옮기기','압축 또는 이동',b[0]+1.2],['급증 원인 멈추기','반복되는 줄 확인',b[0]+2]],330,140);
+  [['rm','파일을 연 프로세스가 붙잡고 있으면 공간이 그대로',0],['truncate','같은 파일의 내용만 비워 공간이 바로 돌아옴',1]].forEach(([c,d,ok],i)=>rise(t,b[1]+.2+i*1.3,()=>{if(!i)note('idea',1820,268);const y=530+i*190,free=ok?1-seg(t,b[1]+2.2,b[1]+2.9):1;card(100,y,1720,164,20,C.white,ok?C.main:C.red,3);text(c,150,y+58,46,ok?C.main:C.red,{mono:1,w:600});label(d,150,y+118,30,900,C.mute,{w:600});text('디스크',1130,y+46,26,C.mute);box(1130,y+70,540,54,27,C.bg,C.line);box(1130,y+70,540*lerp(.18,.94,free),54,27,ok&&free<1?C.main:C.warn);mark(1750,y+84,30,P(t,b[1]+(ok?2.7:.9),.6),!!ok)}));});
+ at(1,()=>{text('중기',100,262,72,C.main,{w:700});text('보존 정책을 자동으로 돌린다',270,268,36,C.mute,{w:600});const y=430;line(160,y,1760,y,C.line,10);line(160,y,160+1600*seg(t,b[2]+.5,b[2]+3),y,C.main,10);
+  [[0,'기록','*.log'],[7,'압축해서 보관','*.log.gz'],[30,'삭제','rm']].forEach(([d,a,c],i)=>{const x=[160,660,1760][i];rise(t,b[2]+.5+i*1,()=>{ctx.beginPath();ctx.arc(x,y,20,0,7);ctx.fillStyle=i===2?C.red:C.main;ctx.fill();const al={a:i===0?'left':i===2?'right':'center'},tx=i===0?140:i===2?1780:x;text(['마지막 기록','7일 뒤','압축하고 30일 뒤'][i],tx,y-56,38,C.ink,{w:700,...al});text(a,tx,y+60,34,i===2?C.red:C.main,{w:700,...al})})});
+  rise(t,b[2]+2.6,()=>{term(100,540,1720,[{s:DATA.retention[0]},{s:DATA.retention[1]}],t,{size:26});source('VM에서 실행한 기록. 그때는 7일 지난 로그가 없었다. cron이 매일 03시에 실행한다.',100,696,{mono:0})});
+  rise(t,b[3],()=>{[['디스크 80% 경고','구현함','ok'],['경고를 알림으로 연결','앞으로 할 일','warn'],['로그 전용 파티션','앞으로 할 일','warn']].forEach(([a,s,tone],i)=>rise(t,b[3]+i*.6,()=>{const x=100+i*587;card(x,744,546,160,20,C.white,tone==='ok'?C.main:C.line,2);label(a,x+273,796,36,500,C.ink,{w:700,a:'center'});pill(s,x+273,860,28,tone)}))})})};
+HITS['4-3']=[[0,.4,'pop',0],[0,1.2,'pop',1],[0,2,'pop',2],[1,.9,'error'],[1,2.7,'ok'],[2,-.2,'whoosh'],[2,.5,'blip',0],[2,1.5,'blip',2],[2,2.5,'drop'],[3,0,'ok'],[3,.6,'pop',1],[3,1.2,'pop',2]];
+
+/* ---------- 장면 순서와 녹화용 창구. record_evaluation.py가 window.film을 읽는다. ---------- */
+const DRAW={intro:drawIntro,outro:drawOutro},SCENES=DATA.scenes,LAST=SCENES[SCENES.length-1],DURATION=LAST.start+LAST.dur,WIPE=.5;
+const drawScene=(s,t)=>(DRAW[s.id]||drawItem)(s,t);
+const sceneAt=t=>{let i=0;while(i+1<SCENES.length&&SCENES[i+1].start<=t)i++;return i};
+function render(t){t=clamp(t/DURATION)*DURATION;t=Math.min(DURATION-1e-4,t);const i=sceneAt(t),s=SCENES[i],l=t-s.start,p=i?seg(l,0,WIPE):1;
+ if(p<1){drawScene(SCENES[i-1],SCENES[i-1].dur-1e-4);ctx.save();ctx.beginPath();ctx.rect(0,H*(1-p),W,H*p);ctx.clip();drawScene(s,l);ctx.restore()}else drawScene(s,l)}
+/* 효과음은 화면과 같은 시각표에서 계산한다 */
+const CUES=SCENES.flatMap(s=>{const add=(t,kind,n=0,g=1)=>({t:s.start+t,kind,n,g});
+ if(s.id==='intro')return[...[...FIRST].map((_,i)=>add(T0+(i+1)*.13,'key',i)),...[...FIRST].map((_,i)=>add(T1+i*.07,'key',i)),...[...SECOND].map((_,i)=>add(T2+(i+1)*.11,'key',i)),add(T3,'chime',2),...GROUP.map((_,i)=>add(T3-.5+i*.15,'pop',i))];
+ if(s.id==='outro')return[add(0,'whoosh'),...ROLL.map((a,i)=>add(a,'move',i)),add(ROLL[1]+ROLLED*.8,'shimmer'),...[0,1,2].map(i=>add(3.05+i*.2,'pop',i))];
+ return[add(0,'whoosh',0,.7),add(.35,'pop',+s.id[2]-1),add(s.q-SHUT,'move'),...HITS[s.id].map(([k,d,kind,n])=>add(s.lines[k].at+d,kind,n,.85))]}).sort((a,b)=>a.t-b.t);
+const FINALE=LAST.start+ROLL[1]+ROLLED*.8;
+const GLYPHS=[...new Set(document.scripts[0].textContent)].join('');
+const ready=Promise.race([Promise.all([400,500,600,700].map(w=>document.fonts.load(w+' 40px "IBM Plex Sans KR"',GLYPHS)).concat([400,500,600].map(w=>document.fonts.load(w+' 40px "IBM Plex Mono"',GLYPHS)))).catch(()=>{}),new Promise(r=>setTimeout(r,8000))]);
+window.film={duration:DURATION,scenes:SCENES.map(s=>({name:s.id,at:s.start,dur:s.dur,q:s.q,lines:s.lines.map(l=>l.at)})),cues:CUES,finale:FINALE,render,ready};
+render(0);
+
+</script>
+</body>
+</html>

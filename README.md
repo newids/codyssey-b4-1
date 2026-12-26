@@ -76,6 +76,15 @@ Space로 재생하거나 멈추고, ← →로 장면을 옮깁니다. [웹에�
 - **배경 음악과 효과음**: 외부 음원 없이 `sound.py`가 합성합니다. 효과음 시각은 `cues.js`가 화면 연출과 같은 값에서 계산합니다.
 - **나레이션**: 공개 모델 [Supertonic 3](https://huggingface.co/Supertone/supertonic-3)(OpenRAIL-M)으로 만든 **AI 음성**입니다. 대본은 `narration.py`에 있습니다.
 
+### 평가 항목 답변 영상
+
+[웹에서 바로 보기](https://newids.github.io/codyssey-b4-1/evaluation/), 영상 파일은 [`evaluation.mp4`](https://newids.github.io/codyssey-b4-1/evaluation/evaluation.mp4)
+
+`docs/평가항목.md`의 질문 19개를 하나씩 보여 주고, 실제 스크립트와 실행 기록으로 답합니다(약 8분 40초, 한국어 AI 나레이션).
+`demo/evaluation/index.html`은 영상 플레이어입니다. 질문별로 이동하고 답변을 글로 읽을 수 있으며, 주소 끝에 `#2-3`처럼 붙이면 그 질문부터 시작합니다.
+질문은 원본 문서에서 그대로 읽고, 화면의 기록과 코드는 `docs/evidence`, `demo/capture`, `scripts`에서 가져옵니다. 예시, 개념 그림, 변경 계획에는 따로 표시를 붙였습니다.
+`evaluation.mp4`도 저장소에 넣지 않으며, `walkthrough.mp4`와 같은 방식으로 배포할 때 녹화합니다.
+
 ### 출처와 다시 만들기
 
 화면의 출력과 측정값은 `docs/evidence`의 원본에서 읽습니다. 원본에 없는 줄이 있으면 파일을 만들 때 오류가 납니다.
@@ -86,6 +95,9 @@ python3 demo/player/build_player.py     # 재생기 (index.html)
 python3 demo/video/build_guide.py       # 모션 그래픽 (index.html)
 python3 demo/video/record_guide.py      # 영상 (walkthrough.mp4), 내 컴퓨터에서 확인할 때만. Playwright, numpy, ffmpeg 필요, --audio를 붙이면 소리만 교체
 python3 demo/video/narration.py         # 나레이션 음성 (voice/), 대본을 고쳤을 때만, supertonic 필요
+python3 demo/evaluation/build_evaluation.py   # 평가 항목 답변 화면 (stage.html, index.html)
+python3 demo/evaluation/record_evaluation.py  # 평가 항목 답변 영상 (evaluation.mp4)
+python3 demo/evaluation/script.py             # 평가 항목 답변 음성 (voice/), 대본을 고쳤을 때만
 bash demo/capture/capture.sh            # 컨테이너 기록, Docker 필요
 ```
 
